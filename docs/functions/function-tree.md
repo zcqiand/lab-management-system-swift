@@ -55,11 +55,11 @@
 | M03.F02.I01 | 任务分配队列 | 页面：`GET /receipts`（flowStatus=task_assignment）+ keyword；REQ-2026-004 | 已上线 |
 | M03.F02.I02 | 安排/取消检测人员与计划日期 | 按钮：`PUT /receipts/{id}/assign-task`，手填姓名+日期（assigneeId 不传）；REQ-2026-004 | 已上线 |
 | M03.F02.I05 | 任务分配-提交（act 三动作） | 接口：`POST /receipts/assigning/act`，body.action={submit、return、withdraw}；operator=会话身份 | 已上线 |
-| M03.F03 | 数据录入（样品检测数据 + 人工改判） | 录入页 + 保存检测记录 + 人工改判 verdict + act 三动作；REQ-2026-005 | 已上线 |
-| M03.F03.I01 | 样品 + 检测数据录入页 | 页面：data_entry 队列 + 录入 sheet（样品/参数 Picker + 表单，按 sampleId#parameterCode 判更新或创建）；REQ-2026-005 | 已上线 |
-| M03.F03.I02 | 保存检测记录 | 按钮：POST/PUT `/test-records`（create-vs-update 按同键记录），verdict 随请求体；REQ-2026-005 | 已上线 |
-| M03.F03.I03 | 人工改判 verdict | 按钮：录入 sheet verdict 选择器改值随保存请求体提交（不走专用 setVerdict，家族同款）；REQ-2026-005 | 已上线 |
-| M03.F03.I12 | 数据录入-提交（act 三动作） | 接口：`POST /receipts/data-entry/act`，body.action={submit、return、withdraw}；operator=会话身份 | 已上线 |
+| M03.F03 | 数据录入（样品检测数据 + 人工改判） | 录入页 + 保存检测记录 + 人工改判 verdict + act 三动作；REQ-2026-005 | 已废弃 |
+| M03.F03.I01 | 样品 + 检测数据录入页 | 页面：data_entry 队列 + 录入 sheet（样品/参数 Picker + 表单，按 sampleId#parameterCode 判更新或创建）；REQ-2026-005 | 已废弃 |
+| M03.F03.I02 | 保存检测记录 | 按钮：POST/PUT `/test-records`（create-vs-update 按同键记录），verdict 随请求体；REQ-2026-005 | 已废弃 |
+| M03.F03.I03 | 人工改判 verdict | 按钮：录入 sheet verdict 选择器改值随保存请求体提交（不走专用 setVerdict，家族同款）；REQ-2026-005 | 已废弃 |
+| M03.F03.I12 | 数据录入-提交（act 三动作） | 接口：`POST /receipts/data-entry/act`，body.action={submit、return、withdraw}；operator=会话身份 | 已废弃 |
 | M03.F05 | 报告审核流程 | 审核队列 + 审核通过/驳回 + act 三动作；REQ-2026-006 | 已上线 |
 | M03.F05.I01 | 审核队列（review 阶段） | 页面：`GET /receipts`（flowStatus=review）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已上线 |
 | M03.F05.I02 | 审核通过/驳回 | 按钮：选中行 submit（审核通过）/return（退回） | 已上线 |
@@ -68,14 +68,14 @@
 | M03.F06.I01 | 批准队列（approval 阶段） | 页面：`GET /receipts`（flowStatus=approval）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已上线 |
 | M03.F06.I02 | 批准/驳回 | 按钮：选中行 submit（批准）/return（驳回） | 已上线 |
 | M03.F06.I05 | 报告批准-提交（act 三动作） | 接口：`POST /receipts/approve/act`，body.action={submit、return、withdraw}；operator=会话身份（I06 退回/I07 撤回家族已废弃语义并入，号不回收） | 已上线 |
-| M03.F07 | 报告发放流程 | 发放队列 + 发放（生成报告编号）+ act 三动作；REQ-2026-006 | 已上线 |
-| M03.F07.I01 | 发放队列（issuance 阶段） | 页面：`GET /receipts`（flowStatus=issuance）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已上线 |
-| M03.F07.I02 | 发放（生成报告编号） | 按钮：本阶段 act submit；编号后端 act 语义生成，行上呈现 reportCode | 已上线 |
-| M03.F07.I05 | 报告发放-提交（act 三动作） | 接口：`POST /receipts/issuance/act`，body.action={submit、return、withdraw}；operator=会话身份（I06 退回/I07 撤回家族已废弃语义并入，号不回收） | 已上线 |
-| M03.F08 | 报告归档流程 | 归档队列 + 归档完成 + act 三动作；REQ-2026-006 | 已上线 |
-| M03.F08.I01 | 归档队列（archived 阶段） | 页面：`GET /receipts`（flowStatus=archived）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已上线 |
-| M03.F08.I02 | 归档完成 | 按钮：选中行 submit（归档完成） | 已上线 |
-| M03.F08.I05 | 报告归档-提交（act 三动作） | 接口：`POST /receipts/archived/act`，body.action={submit、return、withdraw}；operator=会话身份（I06 退回/I07 撤回家族已废弃语义并入，号不回收） | 已上线 |
+| M03.F07 | 报告发放流程 | 发放队列 + 发放（生成报告编号）+ act 三动作；REQ-2026-006 | 已废弃 |
+| M03.F07.I01 | 发放队列（issuance 阶段） | 页面：`GET /receipts`（flowStatus=issuance）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已废弃 |
+| M03.F07.I02 | 发放（生成报告编号） | 按钮：本阶段 act submit；编号后端 act 语义生成，行上呈现 reportCode | 已废弃 |
+| M03.F07.I05 | 报告发放-提交（act 三动作） | 接口：`POST /receipts/issuance/act`，body.action={submit、return、withdraw}；operator=会话身份（I06 退回/I07 撤回家族已废弃语义并入，号不回收） | 已废弃 |
+| M03.F08 | 报告归档流程 | 归档队列 + 归档完成 + act 三动作；REQ-2026-006 | 已废弃 |
+| M03.F08.I01 | 归档队列（archived 阶段） | 页面：`GET /receipts`（flowStatus=archived）+ keyword，ReportPhaseView 复用；REQ-2026-006 | 已废弃 |
+| M03.F08.I02 | 归档完成 | 按钮：选中行 submit（归档完成） | 已废弃 |
+| M03.F08.I05 | 报告归档-提交（act 三动作） | 接口：`POST /receipts/archived/act`，body.action={submit、return、withdraw}；operator=会话身份（I06 退回/I07 撤回家族已废弃语义并入，号不回收） | 已废弃 |
 | M03.F09 | 接样单详情（接样+样品+检测数据+预览） | 详情页 + 流程历史时间线 + 报告预览；REQ-2026-007 | 已上线 |
 | M03.F09.I01 | 接样单详情页（接样信息全字段） | 接口：`GET /receipts/{id}` 渲染接样信息全字段表（委托/工程/四单位/见证/送检/取样/类别/流程状态/检测结果/负责人/计划日期/报告编号/报告日期）；REQ-2026-007 | 已上线 |
 | M03.F09.I02 | 流程历史时间线（按 at 倒序） | 接口：`GET /receipts/{id}/history`，与 M03.F01.I06 同一实现双挂；REQ-2026-007 | 已上线 |
