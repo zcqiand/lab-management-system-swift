@@ -14,23 +14,15 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
 
     public var code: String
     public var name: String
-    public var rawName: String
-    public var canonicalName: String
-    public var methodText: String?
-    public var aliases: [String]
     public var unit: String?
     public var sourceType: InspectionParameterSourceType
     public var sortOrder: Int
     public var createdAt: String
     public var updatedAt: String
 
-    public init(code: String, name: String, rawName: String, canonicalName: String, methodText: String? = nil, aliases: [String], unit: String? = nil, sourceType: InspectionParameterSourceType, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String, unit: String? = nil, sourceType: InspectionParameterSourceType, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
-        self.rawName = rawName
-        self.canonicalName = canonicalName
-        self.methodText = methodText
-        self.aliases = aliases
         self.unit = unit
         self.sourceType = sourceType
         self.sortOrder = sortOrder
@@ -41,10 +33,6 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
-        case rawName
-        case canonicalName
-        case methodText
-        case aliases
         case unit
         case sourceType
         case sortOrder
@@ -58,10 +46,6 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(name, forKey: .name)
-        try container.encode(rawName, forKey: .rawName)
-        try container.encode(canonicalName, forKey: .canonicalName)
-        try container.encodeIfPresent(methodText, forKey: .methodText)
-        try container.encode(aliases, forKey: .aliases)
         try container.encodeIfPresent(unit, forKey: .unit)
         try container.encode(sourceType, forKey: .sourceType)
         try container.encode(sortOrder, forKey: .sortOrder)

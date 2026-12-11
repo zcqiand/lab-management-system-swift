@@ -15,16 +15,16 @@ public struct UpdateTestRecordRequest: Codable, JSONEncodable, Hashable {
     public var sampleId: String?
     public var parameterCode: String?
     public var standardCode: String?
-    public var requirementCode: String?
+    public var ext: [String: AnyCodable]?
     public var requirement: String?
     public var result: String?
     public var verdict: String?
 
-    public init(sampleId: String? = nil, parameterCode: String? = nil, standardCode: String? = nil, requirementCode: String? = nil, requirement: String? = nil, result: String? = nil, verdict: String? = nil) {
+    public init(sampleId: String? = nil, parameterCode: String? = nil, standardCode: String? = nil, ext: [String: AnyCodable]? = nil, requirement: String? = nil, result: String? = nil, verdict: String? = nil) {
         self.sampleId = sampleId
         self.parameterCode = parameterCode
         self.standardCode = standardCode
-        self.requirementCode = requirementCode
+        self.ext = ext
         self.requirement = requirement
         self.result = result
         self.verdict = verdict
@@ -34,7 +34,7 @@ public struct UpdateTestRecordRequest: Codable, JSONEncodable, Hashable {
         case sampleId
         case parameterCode
         case standardCode
-        case requirementCode
+        case ext
         case requirement
         case result
         case verdict
@@ -47,7 +47,7 @@ public struct UpdateTestRecordRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(sampleId, forKey: .sampleId)
         try container.encodeIfPresent(parameterCode, forKey: .parameterCode)
         try container.encodeIfPresent(standardCode, forKey: .standardCode)
-        try container.encodeIfPresent(requirementCode, forKey: .requirementCode)
+        try container.encodeIfPresent(ext, forKey: .ext)
         try container.encodeIfPresent(requirement, forKey: .requirement)
         try container.encodeIfPresent(result, forKey: .result)
         try container.encodeIfPresent(verdict, forKey: .verdict)

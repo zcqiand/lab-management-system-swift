@@ -261,14 +261,19 @@ enum APIGlue {
 
     // MARK: - ext 补录（M03.F01.I07，REQ-2026-008；页大小 200 镜像家族）
 
-    /// 类别报告名目录（extFields 定义数据源，Q1 裁定走 live 契约端点）。
-    static let reportNames: (Int) async throws -> [InspectionReportName] = { pageSize in
+    /// 类别报告名目录（Q1 裁定走 live 契约端点）。
+    /// extFields 恒空投影：生成契约 InspectionReportName 已退役 ext_fields（2026-12-01
+    /// 用户裁定；2026-12-11 techreq decimal 批随批收口）——补录门显式空态
+    /// （CoreKit/ExtFieldDef.swift KDoc 在案）。
+    static let reportNames: (Int) async throws -> [ReportNameRow] = { pageSize in
         let page = try await run {
             ReportNamesAPI.reportNamesListReportNamesWithRequestBuilder(
                 page: 1, pageSize: pageSize, keyword: nil
             )
         }
-        return page.items
+        return page.items.map {
+            ReportNameRow(code: $0.code, fullName: $0.fullName, templatePath: $0.templatePath)
+        }
     }
 
     /// 样品 ext 落库（合并语义在 CoreKit，端点收合并后全量 ext）。

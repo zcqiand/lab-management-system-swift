@@ -16,16 +16,14 @@ public struct UpdateInspectionReportNameRequest: Codable, JSONEncodable, Hashabl
     public var fullName: String?
     public var templatePath: String?
     public var summaryName: String?
-    public var extFields: [ExtFieldDef]?
     public var description: String?
     public var sortOrder: Int?
 
-    public init(name: String? = nil, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, extFields: [ExtFieldDef]? = nil, description: String? = nil, sortOrder: Int? = nil) {
+    public init(name: String? = nil, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, description: String? = nil, sortOrder: Int? = nil) {
         self.name = name
         self.fullName = fullName
         self.templatePath = templatePath
         self.summaryName = summaryName
-        self.extFields = extFields
         self.description = description
         self.sortOrder = sortOrder
     }
@@ -35,7 +33,6 @@ public struct UpdateInspectionReportNameRequest: Codable, JSONEncodable, Hashabl
         case fullName
         case templatePath
         case summaryName
-        case extFields
         case description
         case sortOrder
     }
@@ -48,7 +45,6 @@ public struct UpdateInspectionReportNameRequest: Codable, JSONEncodable, Hashabl
         try container.encodeIfPresent(fullName, forKey: .fullName)
         try container.encodeIfPresent(templatePath, forKey: .templatePath)
         try container.encodeIfPresent(summaryName, forKey: .summaryName)
-        try container.encodeIfPresent(extFields, forKey: .extFields)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encodeIfPresent(sortOrder, forKey: .sortOrder)
     }

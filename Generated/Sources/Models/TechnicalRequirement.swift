@@ -12,14 +12,13 @@ import AnyCodable
 
 public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
 
-    public var tenantId: String
     public var inspectionObjectCode: String
     public var inspectionParameterCode: String
     public var judgmentStandardCode: String
     public var conditions: String?
     public var valueType: RequirementValueType
-    public var minValue: Int?
-    public var maxValue: Int?
+    public var minValue: Double?
+    public var maxValue: Double?
     public var targetValue: String?
     public var expression: String?
     public var unit: String?
@@ -39,8 +38,7 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(tenantId: String, inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType, minValue: Int? = nil, maxValue: Int? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison, judgmentMode: RequirementJudgmentMode, verificationStatus: RequirementVerificationStatus, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
-        self.tenantId = tenantId
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType, minValue: Double? = nil, maxValue: Double? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison, judgmentMode: RequirementJudgmentMode, verificationStatus: RequirementVerificationStatus, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.judgmentStandardCode = judgmentStandardCode
@@ -69,7 +67,6 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case tenantId
         case inspectionObjectCode
         case inspectionParameterCode
         case judgmentStandardCode
@@ -101,7 +98,6 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(tenantId, forKey: .tenantId)
         try container.encode(inspectionObjectCode, forKey: .inspectionObjectCode)
         try container.encode(inspectionParameterCode, forKey: .inspectionParameterCode)
         try container.encode(judgmentStandardCode, forKey: .judgmentStandardCode)

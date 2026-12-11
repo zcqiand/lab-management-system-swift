@@ -15,9 +15,7 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
     public var inspectionObjectCode: String
     public var inspectionParameterCode: String
     public var testingStandardCode: String?
-    public var reportNameCode: String?
     public var algorithmType: CalculationAlgorithmType
-    public var specimenCount: Int
     public var formula: String?
     public var conditions: String?
     public var roundingRule: String?
@@ -26,13 +24,11 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(inspectionObjectCode: String, inspectionParameterCode: String, testingStandardCode: String? = nil, reportNameCode: String? = nil, algorithmType: CalculationAlgorithmType, specimenCount: Int, formula: String? = nil, conditions: String? = nil, roundingRule: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, testingStandardCode: String? = nil, algorithmType: CalculationAlgorithmType, formula: String? = nil, conditions: String? = nil, roundingRule: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.testingStandardCode = testingStandardCode
-        self.reportNameCode = reportNameCode
         self.algorithmType = algorithmType
-        self.specimenCount = specimenCount
         self.formula = formula
         self.conditions = conditions
         self.roundingRule = roundingRule
@@ -46,9 +42,7 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
         case inspectionObjectCode
         case inspectionParameterCode
         case testingStandardCode
-        case reportNameCode
         case algorithmType
-        case specimenCount
         case formula
         case conditions
         case roundingRule
@@ -65,9 +59,7 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
         try container.encode(inspectionObjectCode, forKey: .inspectionObjectCode)
         try container.encode(inspectionParameterCode, forKey: .inspectionParameterCode)
         try container.encodeIfPresent(testingStandardCode, forKey: .testingStandardCode)
-        try container.encodeIfPresent(reportNameCode, forKey: .reportNameCode)
         try container.encode(algorithmType, forKey: .algorithmType)
-        try container.encode(specimenCount, forKey: .specimenCount)
         try container.encodeIfPresent(formula, forKey: .formula)
         try container.encodeIfPresent(conditions, forKey: .conditions)
         try container.encodeIfPresent(roundingRule, forKey: .roundingRule)

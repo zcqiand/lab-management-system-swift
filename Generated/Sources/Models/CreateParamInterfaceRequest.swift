@@ -14,29 +14,23 @@ public struct CreateParamInterfaceRequest: Codable, JSONEncodable, Hashable {
 
     public var code: String
     public var name: String?
-    public var componentPath: String
     public var description: String?
-    public var isOfficial: Bool?
-    public var sortOrder: Int?
+    public var version: Int?
     public var config: [String: AnyCodable]?
 
-    public init(code: String, name: String? = nil, componentPath: String, description: String? = nil, isOfficial: Bool? = nil, sortOrder: Int? = nil, config: [String: AnyCodable]? = nil) {
+    public init(code: String, name: String? = nil, description: String? = nil, version: Int? = nil, config: [String: AnyCodable]? = nil) {
         self.code = code
         self.name = name
-        self.componentPath = componentPath
         self.description = description
-        self.isOfficial = isOfficial
-        self.sortOrder = sortOrder
+        self.version = version
         self.config = config
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
-        case componentPath
         case description
-        case isOfficial
-        case sortOrder
+        case version
         case config
     }
 
@@ -46,10 +40,8 @@ public struct CreateParamInterfaceRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encodeIfPresent(name, forKey: .name)
-        try container.encode(componentPath, forKey: .componentPath)
         try container.encodeIfPresent(description, forKey: .description)
-        try container.encodeIfPresent(isOfficial, forKey: .isOfficial)
-        try container.encodeIfPresent(sortOrder, forKey: .sortOrder)
+        try container.encodeIfPresent(version, forKey: .version)
         try container.encodeIfPresent(config, forKey: .config)
     }
 }

@@ -13,20 +13,12 @@ import AnyCodable
 public struct UpdateInspectionParameterRequest: Codable, JSONEncodable, Hashable {
 
     public var name: String?
-    public var rawName: String?
-    public var canonicalName: String?
-    public var methodText: String?
-    public var aliases: [String]?
     public var unit: String?
     public var sourceType: InspectionParameterSourceType?
     public var sortOrder: Int?
 
-    public init(name: String? = nil, rawName: String? = nil, canonicalName: String? = nil, methodText: String? = nil, aliases: [String]? = nil, unit: String? = nil, sourceType: InspectionParameterSourceType? = nil, sortOrder: Int? = nil) {
+    public init(name: String? = nil, unit: String? = nil, sourceType: InspectionParameterSourceType? = nil, sortOrder: Int? = nil) {
         self.name = name
-        self.rawName = rawName
-        self.canonicalName = canonicalName
-        self.methodText = methodText
-        self.aliases = aliases
         self.unit = unit
         self.sourceType = sourceType
         self.sortOrder = sortOrder
@@ -34,10 +26,6 @@ public struct UpdateInspectionParameterRequest: Codable, JSONEncodable, Hashable
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case name
-        case rawName
-        case canonicalName
-        case methodText
-        case aliases
         case unit
         case sourceType
         case sortOrder
@@ -48,10 +36,6 @@ public struct UpdateInspectionParameterRequest: Codable, JSONEncodable, Hashable
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
-        try container.encodeIfPresent(rawName, forKey: .rawName)
-        try container.encodeIfPresent(canonicalName, forKey: .canonicalName)
-        try container.encodeIfPresent(methodText, forKey: .methodText)
-        try container.encodeIfPresent(aliases, forKey: .aliases)
         try container.encodeIfPresent(unit, forKey: .unit)
         try container.encodeIfPresent(sourceType, forKey: .sourceType)
         try container.encodeIfPresent(sortOrder, forKey: .sortOrder)

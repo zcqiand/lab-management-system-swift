@@ -80,17 +80,18 @@
         "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testExpirePathEqualsLogoutSemanticsOnRebirth",
         "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testSaveBaseURLValidatesFailFastThenNeedsLogin",
         "output\\lab-management-system-contract-test\\tests\\auth-read.test.ts:4261 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:1336 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\calculation-methods-write.test.ts:3147 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:8828 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\calculation-methods-write.test.ts:4067 (annot)",
         "output\\lab-management-system-contract-test\\tests\\contracts.test.ts:8707 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\inspection-catalog.test.ts:3496 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\inspection-dictionary.test.ts:2942 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\param-interfaces-write.test.ts:2285 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\report-names-write.test.ts:4374 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\inspection-catalog.test.ts:3708 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\inspection-dictionary.test.ts:3577 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\param-interfaces-write.test.ts:2677 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\report-name-interfaces-write.test.ts:2424 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\report-names-write.test.ts:4586 (annot)",
         "output\\lab-management-system-contract-test\\tests\\sample-receipts-write.test.ts:3538 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:2964 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\technical-requirements-write.test.ts:3165 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\test-records-write.test.ts:2812 (annot)"
+        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:3448 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\technical-requirements-write.test.ts:3831 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\test-records-write.test.ts:4201 (annot)"
       ],
       "entry": []
     },
@@ -135,7 +136,8 @@
       ],
       "tests": [
         "Tests/CoreKitTests/AuthViewModelTests.swift::AuthViewModelTests.testLogoutAlwaysClearsLocallyEvenIfServerCallFails",
-        "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testLogoutClearsSecretsKeepsBaseURLAndSurvivesRebirth"
+        "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testLogoutClearsSecretsKeepsBaseURLAndSurvivesRebirth",
+        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:1647 (annot)"
       ],
       "entry": []
     },
@@ -286,9 +288,9 @@
         "Tests/CoreKitTests/SampleExtTests.swift::SampleExtTests.testSaveFailureSurfacesErrorAndKeepsDraft",
         "Tests/CoreKitTests/SampleExtTests.swift::SampleExtTests.testSaveMergesExistingKeysAndNewValues",
         "Tests/CoreKitTests/SampleExtTests.swift::SampleExtTests.testValidateBlocksOnEmptyRequired",
-        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:3603 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:3650 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:3849 (annot)"
+        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:4087 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:4134 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:4333 (annot)"
       ],
       "entry": []
     },

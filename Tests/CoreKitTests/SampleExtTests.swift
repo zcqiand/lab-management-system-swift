@@ -28,11 +28,11 @@ final class SampleExtTests: XCTestCase {
     // fn: M03.F01.I07
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
                                         self.makeDef(key: "grade", label: "等级"),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in }
         )
@@ -46,10 +46,10 @@ final class SampleExtTests: XCTestCase {
     // fn: M03.F01.I07
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in }
         )
@@ -62,10 +62,10 @@ final class SampleExtTests: XCTestCase {
     // fn: M03.F01.I07
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "110", name: "防水",
+                [ReportNameRow(code: "110", fullName: "防水",
                                       extFields: [
                                         self.makeDef(key: "pourDate", label: "浇筑日期", source: .receipt),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in }
         )
@@ -78,11 +78,11 @@ final class SampleExtTests: XCTestCase {
     // fn: M03.F01.I07
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
                                         self.makeDef(key: "grade", label: "等级"),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in }
         )
@@ -98,11 +98,11 @@ final class SampleExtTests: XCTestCase {
     // fn: M03.F01.I07
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
                                         self.makeDef(key: "grade", label: "等级"),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in XCTFail("校验不过不得打端点") }
         )
@@ -121,10 +121,10 @@ final class SampleExtTests: XCTestCase {
         var persisted: (String, [String: String])?
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { id, ext in
                 persisted = (id, ext)
@@ -147,10 +147,10 @@ final class SampleExtTests: XCTestCase {
         struct Boom: Error {}
         let vm = SampleExtViewModel(
             reportNamesLoad: { _ in
-                [InspectionReportName(code: "103", name: "混凝土抗压",
+                [ReportNameRow(code: "103", fullName: "混凝土抗压",
                                       extFields: [
                                         self.makeDef(key: "sampleModel", label: "型号", required: true),
-                                      ], sortOrder: 1, createdAt: "", updatedAt: "")]
+                                      ])]
             },
             persist: { _, _ in throw Boom() }
         )

@@ -40,6 +40,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var testStartDate: String?
     public var testEndDate: String?
     public var originalRecordNo: String?
+    public var retestMode: RetestMode?
     public var remark: String?
     public var judgmentBasis: [String]?
     public var testingBasis: [String]?
@@ -58,7 +59,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, contractId: String, commissionCode: String, commissionDate: String, commissionRegisterCode: String? = nil, commissionRegisterDate: String? = nil, categoryCode: String, projectName: String? = nil, clientUnit: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, constructionUnit: String? = nil, witnessUnit: String? = nil, samplingLocation: String? = nil, witness: String? = nil, witnessPhone: String? = nil, inspector: String? = nil, inspectorPhone: String? = nil, receivedBy: String, sampleSource: String, testCategory: String, testEnvironment: String? = nil, mainEquipment: String? = nil, testOperator: String? = nil, testStartDate: String? = nil, testEndDate: String? = nil, originalRecordNo: String? = nil, remark: String? = nil, judgmentBasis: [String]? = nil, testingBasis: [String]? = nil, testParameters: [String]? = nil, flowStatus: FlowStatus, flowHistory: [FlowHistoryEntry], lastSubmittedBy: String? = nil, assigneeId: String? = nil, assigneeName: String? = nil, plannedTestDate: String? = nil, reportCode: String? = nil, reportDate: String? = nil, conclusion: String? = nil, result: ReceiptResult? = nil, issuedAt: String? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, contractId: String, commissionCode: String, commissionDate: String, commissionRegisterCode: String? = nil, commissionRegisterDate: String? = nil, categoryCode: String, projectName: String? = nil, clientUnit: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, constructionUnit: String? = nil, witnessUnit: String? = nil, samplingLocation: String? = nil, witness: String? = nil, witnessPhone: String? = nil, inspector: String? = nil, inspectorPhone: String? = nil, receivedBy: String, sampleSource: String, testCategory: String, testEnvironment: String? = nil, mainEquipment: String? = nil, testOperator: String? = nil, testStartDate: String? = nil, testEndDate: String? = nil, originalRecordNo: String? = nil, retestMode: RetestMode? = nil, remark: String? = nil, judgmentBasis: [String]? = nil, testingBasis: [String]? = nil, testParameters: [String]? = nil, flowStatus: FlowStatus, flowHistory: [FlowHistoryEntry], lastSubmittedBy: String? = nil, assigneeId: String? = nil, assigneeName: String? = nil, plannedTestDate: String? = nil, reportCode: String? = nil, reportDate: String? = nil, conclusion: String? = nil, result: ReceiptResult? = nil, issuedAt: String? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.contractId = contractId
@@ -87,6 +88,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         self.testStartDate = testStartDate
         self.testEndDate = testEndDate
         self.originalRecordNo = originalRecordNo
+        self.retestMode = retestMode
         self.remark = remark
         self.judgmentBasis = judgmentBasis
         self.testingBasis = testingBasis
@@ -135,6 +137,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         case testStartDate
         case testEndDate
         case originalRecordNo
+        case retestMode
         case remark
         case judgmentBasis
         case testingBasis
@@ -186,6 +189,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(testStartDate, forKey: .testStartDate)
         try container.encodeIfPresent(testEndDate, forKey: .testEndDate)
         try container.encodeIfPresent(originalRecordNo, forKey: .originalRecordNo)
+        try container.encodeIfPresent(retestMode, forKey: .retestMode)
         try container.encodeIfPresent(remark, forKey: .remark)
         try container.encodeIfPresent(judgmentBasis, forKey: .judgmentBasis)
         try container.encodeIfPresent(testingBasis, forKey: .testingBasis)

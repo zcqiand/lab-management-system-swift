@@ -17,19 +17,17 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
     public var fullName: String?
     public var templatePath: String?
     public var summaryName: String?
-    public var extFields: [ExtFieldDef]?
     public var description: String?
     public var sortOrder: Int
     public var createdAt: String
     public var updatedAt: String
 
-    public init(code: String, name: String, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, extFields: [ExtFieldDef]? = nil, description: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, description: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
         self.fullName = fullName
         self.templatePath = templatePath
         self.summaryName = summaryName
-        self.extFields = extFields
         self.description = description
         self.sortOrder = sortOrder
         self.createdAt = createdAt
@@ -42,7 +40,6 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
         case fullName
         case templatePath
         case summaryName
-        case extFields
         case description
         case sortOrder
         case createdAt
@@ -58,7 +55,6 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(fullName, forKey: .fullName)
         try container.encodeIfPresent(templatePath, forKey: .templatePath)
         try container.encodeIfPresent(summaryName, forKey: .summaryName)
-        try container.encodeIfPresent(extFields, forKey: .extFields)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)

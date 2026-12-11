@@ -11,4 +11,16 @@
 
 ## [Unreleased]
 
+- **techreq decimal 契约批 + extFields 退役补课（2026-12-11，shared cd8938c 人批甲案同批）**：
+  - 生成区 regen 对齐 shared cd8938c：TechnicalRequirement/Create/Update
+    minValue/maxValue int32→decimal → swift `Int?`→`Double?`（live rules 386/1581 行
+    小数限值解码即炸根因，android T7 live 首航实锤）。
+  - **extFields 退役补课**（本仓 gen 陈旧，regen 一并吃进 2026-12-01 退役）：生成面
+    ExtFieldDef 三模型退役 → CoreKit 本地件 `Sources/CoreKit/ExtFieldDef.swift`
+    （react ExtFieldDefLike / android / flutter 本地件同姿势）+ `ReportNameRow` 缝行；
+    SampleExtViewModel 缝类型改挂 ReportNameRow（`?.extFields ?? []` 补录门逻辑零
+    改动）、APIGlue.reportNames wire 投影 extFields 恒空显式空态。
+  - SampleExtTests 七处构造改挂 ReportNameRow。
+  - **挂账：本仓门禁跑不了（Mac 挂账照旧）——本批 swift 编译/测试复核待 Mac 侧
+    `swift test` 收口**（app 面手术盲改，形状对齐 android/flutter 已验证同构）。
 - chore(rename): 系统显示名统一（suite 全家族批）——「实验室管理系统」→「建筑工程实验室管理系统」；「身份平台」名称位（标题/品牌/包描述/UI 标签）→「SaaS 多租户多应用身份平台」，行文短称保留。同批兄弟仓同节奏提交。

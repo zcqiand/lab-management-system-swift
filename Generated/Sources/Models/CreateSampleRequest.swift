@@ -27,12 +27,10 @@ public struct CreateSampleRequest: Codable, JSONEncodable, Hashable {
     public var supplyUnit: String?
     public var arrivalDate: String?
     public var samplingDate: String?
-    public var curingCondition: String?
-    public var age: String?
     public var ext: [String: String]?
     public var remark: String?
 
-    public init(receiptId: String, sampleCode: String, sampleName: String? = nil, model: String? = nil, specification: String? = nil, grade: String? = nil, brand: String? = nil, manufacturer: String? = nil, structuralPart: String? = nil, representQuantity: String? = nil, sampleQuantity: String? = nil, batchNumber: String? = nil, supplyUnit: String? = nil, arrivalDate: String? = nil, samplingDate: String? = nil, curingCondition: String? = nil, age: String? = nil, ext: [String: String]? = nil, remark: String? = nil) {
+    public init(receiptId: String, sampleCode: String, sampleName: String? = nil, model: String? = nil, specification: String? = nil, grade: String? = nil, brand: String? = nil, manufacturer: String? = nil, structuralPart: String? = nil, representQuantity: String? = nil, sampleQuantity: String? = nil, batchNumber: String? = nil, supplyUnit: String? = nil, arrivalDate: String? = nil, samplingDate: String? = nil, ext: [String: String]? = nil, remark: String? = nil) {
         self.receiptId = receiptId
         self.sampleCode = sampleCode
         self.sampleName = sampleName
@@ -48,8 +46,6 @@ public struct CreateSampleRequest: Codable, JSONEncodable, Hashable {
         self.supplyUnit = supplyUnit
         self.arrivalDate = arrivalDate
         self.samplingDate = samplingDate
-        self.curingCondition = curingCondition
-        self.age = age
         self.ext = ext
         self.remark = remark
     }
@@ -70,8 +66,6 @@ public struct CreateSampleRequest: Codable, JSONEncodable, Hashable {
         case supplyUnit
         case arrivalDate
         case samplingDate
-        case curingCondition
-        case age
         case ext
         case remark
     }
@@ -95,8 +89,6 @@ public struct CreateSampleRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(supplyUnit, forKey: .supplyUnit)
         try container.encodeIfPresent(arrivalDate, forKey: .arrivalDate)
         try container.encodeIfPresent(samplingDate, forKey: .samplingDate)
-        try container.encodeIfPresent(curingCondition, forKey: .curingCondition)
-        try container.encodeIfPresent(age, forKey: .age)
         try container.encodeIfPresent(ext, forKey: .ext)
         try container.encodeIfPresent(remark, forKey: .remark)
     }

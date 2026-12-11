@@ -17,20 +17,21 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
     public var sampleId: String
     public var parameterCode: String
     public var standardCode: String?
-    public var requirementCode: String?
+    /** 动态表单采集数据（key-value 原值 + 计算产物快照），缺省 {}。 */
+    public var ext: [String: AnyCodable]
     public var requirement: String
     public var result: String
     public var verdict: String?
     public var createdAt: String
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, sampleId: String, parameterCode: String, standardCode: String? = nil, requirementCode: String? = nil, requirement: String, result: String, verdict: String? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, sampleId: String, parameterCode: String, standardCode: String? = nil, ext: [String: AnyCodable], requirement: String, result: String, verdict: String? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.sampleId = sampleId
         self.parameterCode = parameterCode
         self.standardCode = standardCode
-        self.requirementCode = requirementCode
+        self.ext = ext
         self.requirement = requirement
         self.result = result
         self.verdict = verdict
@@ -44,7 +45,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
         case sampleId
         case parameterCode
         case standardCode
-        case requirementCode
+        case ext
         case requirement
         case result
         case verdict
@@ -61,7 +62,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
         try container.encode(sampleId, forKey: .sampleId)
         try container.encode(parameterCode, forKey: .parameterCode)
         try container.encodeIfPresent(standardCode, forKey: .standardCode)
-        try container.encodeIfPresent(requirementCode, forKey: .requirementCode)
+        try container.encode(ext, forKey: .ext)
         try container.encode(requirement, forKey: .requirement)
         try container.encode(result, forKey: .result)
         try container.encodeIfPresent(verdict, forKey: .verdict)

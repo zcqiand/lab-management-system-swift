@@ -15,20 +15,21 @@ public struct ParamInterfaceLink: Codable, JSONEncodable, Hashable {
     public var inspectionParameterCode: String
     public var paramInterfaceCode: String
     public var reportNameCode: String?
-    public var config: [String: AnyCodable]?
+    /** 绑定的检测依据 code，可空=不限依据。 */
+    public var inspectionStandardCode: String?
 
-    public init(inspectionParameterCode: String, paramInterfaceCode: String, reportNameCode: String? = nil, config: [String: AnyCodable]? = nil) {
+    public init(inspectionParameterCode: String, paramInterfaceCode: String, reportNameCode: String? = nil, inspectionStandardCode: String? = nil) {
         self.inspectionParameterCode = inspectionParameterCode
         self.paramInterfaceCode = paramInterfaceCode
         self.reportNameCode = reportNameCode
-        self.config = config
+        self.inspectionStandardCode = inspectionStandardCode
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case inspectionParameterCode
         case paramInterfaceCode
         case reportNameCode
-        case config
+        case inspectionStandardCode
     }
 
     // Encodable protocol methods
@@ -38,7 +39,7 @@ public struct ParamInterfaceLink: Codable, JSONEncodable, Hashable {
         try container.encode(inspectionParameterCode, forKey: .inspectionParameterCode)
         try container.encode(paramInterfaceCode, forKey: .paramInterfaceCode)
         try container.encodeIfPresent(reportNameCode, forKey: .reportNameCode)
-        try container.encodeIfPresent(config, forKey: .config)
+        try container.encodeIfPresent(inspectionStandardCode, forKey: .inspectionStandardCode)
     }
 }
 

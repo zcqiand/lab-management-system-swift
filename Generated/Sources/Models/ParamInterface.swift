@@ -14,21 +14,19 @@ public struct ParamInterface: Codable, JSONEncodable, Hashable {
 
     public var code: String
     public var name: String?
-    public var componentPath: String
     public var description: String?
-    public var isOfficial: Bool?
-    public var sortOrder: Int
+    /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
+    public var version: Int
+    /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
     public var config: [String: AnyCodable]?
     public var createdAt: String
     public var updatedAt: String
 
-    public init(code: String, name: String? = nil, componentPath: String, description: String? = nil, isOfficial: Bool? = nil, sortOrder: Int, config: [String: AnyCodable]? = nil, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String? = nil, description: String? = nil, version: Int, config: [String: AnyCodable]? = nil, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
-        self.componentPath = componentPath
         self.description = description
-        self.isOfficial = isOfficial
-        self.sortOrder = sortOrder
+        self.version = version
         self.config = config
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -37,10 +35,8 @@ public struct ParamInterface: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
-        case componentPath
         case description
-        case isOfficial
-        case sortOrder
+        case version
         case config
         case createdAt
         case updatedAt
@@ -52,10 +48,8 @@ public struct ParamInterface: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encodeIfPresent(name, forKey: .name)
-        try container.encode(componentPath, forKey: .componentPath)
         try container.encodeIfPresent(description, forKey: .description)
-        try container.encodeIfPresent(isOfficial, forKey: .isOfficial)
-        try container.encode(sortOrder, forKey: .sortOrder)
+        try container.encode(version, forKey: .version)
         try container.encodeIfPresent(config, forKey: .config)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)

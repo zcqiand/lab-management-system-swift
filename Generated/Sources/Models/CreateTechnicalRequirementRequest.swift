@@ -17,8 +17,8 @@ public struct CreateTechnicalRequirementRequest: Codable, JSONEncodable, Hashabl
     public var judgmentStandardCode: String
     public var conditions: String?
     public var valueType: RequirementValueType?
-    public var minValue: Int?
-    public var maxValue: Int?
+    public var minValue: Double?
+    public var maxValue: Double?
     public var targetValue: String?
     public var expression: String?
     public var unit: String?
@@ -36,7 +36,7 @@ public struct CreateTechnicalRequirementRequest: Codable, JSONEncodable, Hashabl
     public var remark: String?
     public var sortOrder: Int?
 
-    public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType? = nil, minValue: Int? = nil, maxValue: Int? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison? = nil, judgmentMode: RequirementJudgmentMode? = nil, verificationStatus: RequirementVerificationStatus? = nil, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int? = nil) {
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType? = nil, minValue: Double? = nil, maxValue: Double? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison? = nil, judgmentMode: RequirementJudgmentMode? = nil, verificationStatus: RequirementVerificationStatus? = nil, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int? = nil) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.judgmentStandardCode = judgmentStandardCode

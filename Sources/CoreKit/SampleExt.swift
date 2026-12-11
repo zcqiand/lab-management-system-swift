@@ -28,11 +28,13 @@ public final class SampleExtViewModel: ObservableObject {
     private var originalExt: [String: String] = [:]
 
     /// 网络缝：reportNamesLoad(pageSize) 拉类别定义；persist(id, mergedExt) 落库。
-    private let reportNamesLoad: (Int) async throws -> [InspectionReportName]
+    /// 缝类型=app 面 ReportNameRow（extFields 退役 2026-12-11 techreq 批实修，android
+    /// ReportNameRow 同构）——生成 InspectionReportName 已无 ext_fields，wire 投影恒空。
+    private let reportNamesLoad: (Int) async throws -> [ReportNameRow]
     private let persist: (String, [String: String]) async throws -> Void
 
     public init(
-        reportNamesLoad: @escaping (Int) async throws -> [InspectionReportName],
+        reportNamesLoad: @escaping (Int) async throws -> [ReportNameRow],
         persist: @escaping (String, [String: String]) async throws -> Void
     ) {
         self.reportNamesLoad = reportNamesLoad
