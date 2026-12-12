@@ -29,8 +29,7 @@ final class DataEntryTests: XCTestCase {
 
     private func makeParameter(code: String = "P-CE", name: String = "抗压强度") -> InspectionParameter {
         InspectionParameter(
-            code: code, name: name, rawName: name, canonicalName: name,
-            aliases: [], sourceType: .official, sortOrder: 0,
+            code: code, name: name, unit: nil, sourceType: .official, sortOrder: 0,
             createdAt: "2026-09-28T09:00:00Z", updatedAt: "2026-09-28T09:00:00Z"
         )
     }
@@ -42,7 +41,7 @@ final class DataEntryTests: XCTestCase {
     ) -> TestRecord {
         TestRecord(
             id: id, tenantId: "t-1", sampleId: sampleId, parameterCode: parameterCode,
-            requirement: "≥42.5", result: result, verdict: verdict,
+            ext: [:], requirement: "≥42.5", result: result, verdict: verdict,
             createdAt: "2026-09-28T09:00:00Z", updatedAt: "2026-09-28T09:00:00Z"
         )
     }

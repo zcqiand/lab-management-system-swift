@@ -133,7 +133,7 @@ public final class DataEntryViewModel: ObservableObject {
         return CreateTestRecordRequest(
             sampleId: sampleId, parameterCode: parameterCode,
             standardCode: standardCodeValue.isEmpty ? nil : standardCodeValue,
-            requirementCode: nil, requirement: requirementValue,
+            requirement: requirementValue,
             result: resultValue, verdict: verdict
         )
     }
@@ -145,7 +145,6 @@ public final class DataEntryViewModel: ObservableObject {
         return UpdateTestRecordRequest(
             sampleId: selectedSampleId, parameterCode: selectedParameterCode,
             standardCode: standardCodeValue.isEmpty ? nil : standardCodeValue,
-            requirementCode: nil,
             requirement: requirement.trimmingCharacters(in: .whitespacesAndNewlines),
             result: trimmedResult(), verdict: verdict
         )

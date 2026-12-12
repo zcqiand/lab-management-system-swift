@@ -31,7 +31,7 @@ final class ReportPreviewTests: XCTestCase {
     ) -> TestRecord {
         TestRecord(
             id: "\(sampleId)#\(code)", tenantId: "t-1", sampleId: sampleId,
-            parameterCode: code, requirement: ">=42.5", result: "48.2",
+            parameterCode: code, ext: [:], requirement: ">=42.5", result: "48.2",
             verdict: verdict,
             createdAt: "2026-09-29T09:00:00Z", updatedAt: "2026-09-29T09:00:00Z"
         )
