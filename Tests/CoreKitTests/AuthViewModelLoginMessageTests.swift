@@ -84,4 +84,15 @@ final class AuthViewModelLoginMessageTests: XCTestCase {
         }
         XCTAssertEqual(message, String(describing: SeamedFailure()))
     }
+
+    func testSwitchTenant401KeepsUnfriendlyShape() async throws {
+    // fn: M00.F02.I01
+        // 终审修复波：S1 只限登录调用点——租户切换会话过期是业务面错误，
+        // spec 明文本批不动，保持「请求失败（HTTP n）」原形状。
+        let data = bodyData(message: "登录已过期，请重新登录")
+        let vm = makeVM(failure: ErrorResponse.error(401, data, nil, SeamedFailure()))
+        let ok = await vm.switchTenant(to: "TENANT-002")
+        XCTAssertFalse(ok)
+        XCTAssertEqual(vm.phase, .failed("请求失败（HTTP 401）"))
+    }
 }

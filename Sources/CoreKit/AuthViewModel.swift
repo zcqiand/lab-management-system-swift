@@ -52,7 +52,7 @@ public final class AuthViewModel: ObservableObject {
             phase = .idle
             return true
         } catch {
-            phase = .failed(Self.message(of: error))
+            phase = .failed(Self.message(of: error, login: true))
             return false
         }
     }
@@ -82,12 +82,12 @@ public final class AuthViewModel: ObservableObject {
         phase = .idle
     }
 
-    // @impl 401 语义批 T5 S1 — 登录 401 文案友好化
-    /// 错误 → 用户文案：登录 401 优先取 body JSON `message` 真值（缺失/空回退
-    /// 固定文案）；其余 ErrorResponse 保持「请求失败（HTTP n）」；非 ErrorResponse
-    /// 保持 String(describing:)。
-    private static func message(of error: Error) -> String {
-        if case ErrorResponse.error(401, let data, _, _) = error {
+    // @impl 401 语义批 T5 S1 — 登录 401 文案友好化（终审修复：范围收回登录调用点）
+    /// 错误 → 用户文案：仅登录调用点（login: true）的 401 优先取 body JSON
+    /// `message` 真值（缺失/空回退固定文案）；租户切换等业务面 401/非 401
+    /// 一律保持「请求失败（HTTP n）」；非 ErrorResponse 保持 String(describing:)。
+    private static func message(of error: Error, login: Bool = false) -> String {
+        if login, case ErrorResponse.error(401, let data, _, _) = error {
             if let data,
                let body = try? JSONSerialization.jsonObject(with: data),
                let dict = body as? [String: Any],

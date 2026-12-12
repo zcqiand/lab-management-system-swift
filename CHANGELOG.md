@@ -11,6 +11,27 @@
 
 ## [Unreleased]
 
+- **401 语义批 T5：登录 401 文案友好化 + APIGlue 登录路径排除（2026-12-12）**：
+  - **S1**：`AuthViewModel.message(of:)` 增登录调用点 401 分支——body JSON `message`
+    真值优先，缺失/空回退「登录失败，请检查用户名与密码」；**终审修复：范围收回
+    登录调用点**（`login:` 上下文参数），租户切换等业务面 401 保持原
+    「请求失败（HTTP n）」形状（spec S1 明文业务面错误呈现本批不动）。
+  - **S2**：`APIGlue.run` 401 拦截增路径排除——纯函数 `isNativeLoginPath(_:)` 命中
+    `/api/auth/native-login` 不 fire `onUnauthorized`（登录 401 归 S1 文案面，
+    不清会话）；业务端点 401 回调零丢失。
+  - 测试：`Tests/CoreKitTests/AuthViewModelLoginMessageTests.swift` 四测（登录 401
+    带 message / 缺省回退×4 形 / 非 401 不变 / 切换租户 401 保持原形状）。
+  - **`f9f60d8` 机械修复注记**：89d994e regen（techreq decimal）漏改消费面——
+    `DataEntry.swift` 两处仍传已退役 `requirementCode`、`DataEntryTests`/
+    `ReportPreviewTests` fixture 缺必填 `ext`/仍用已退役 `rawName` 三字段，
+    master HEAD L4 编译即红（本批前已坏）；本批机械对齐，无行为变更。
+  - **Mac 复核挂账清偿**：上批「swift 编译/测试复核待 Mac 侧收口」挂账本批清偿——
+    home-mac 远程门禁 `swift test` 全量绿 + L4 附加段 xcodebuild（App target）+
+    模拟器安装冒烟全绿（gate exit 0）。
+  - **兄弟仓同步清单（401 语义四仓批）**：flutter 不动裁定（文案与拦截器已是正形）；
+    react-native 自动 401 拦截归 Phase 1 token 注入接线挂账。
+  - 后续候选挂账：POST body 重放测试（401 拦截端到端验证）另批；`urlResponse` nil
+    边缘（无响应体的传输层错误）已审读确认走「不清会话」分支，记录在案。
 - **techreq decimal 契约批 + extFields 退役补课（2026-12-11，shared cd8938c 人批甲案同批）**：
   - 生成区 regen 对齐 shared cd8938c：TechnicalRequirement/Create/Update
     minValue/maxValue int32→decimal → swift `Int?`→`Double?`（live rules 386/1581 行
