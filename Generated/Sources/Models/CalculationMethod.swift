@@ -10,18 +10,30 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测对象 × 检测参数的计算方法（复合主键 inspectionObjectCode + inspectionParameterCode） */
 public struct CalculationMethod: Codable, JSONEncodable, Hashable {
 
+    /** 检测对象 code（复合主键之一） */
     public var inspectionObjectCode: String
+    /** 检测参数 code（复合主键之一） */
     public var inspectionParameterCode: String
+    /** 检测依据标准 code（选行键之一，可空） */
     public var testingStandardCode: String?
+    /** 算法类型 */
     public var algorithmType: CalculationAlgorithmType
+    /** 公式表达式（algorithmType=formula 时使用） */
     public var formula: String?
+    /** 适用条件（判定该计算方法是否命中的守卫表达式） */
     public var conditions: String?
+    /** 修约规则（展示/判定前的数值修约口径） */
     public var roundingRule: String?
+    /** 备注 */
     public var remark: String?
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(inspectionObjectCode: String, inspectionParameterCode: String, testingStandardCode: String? = nil, algorithmType: CalculationAlgorithmType, formula: String? = nil, conditions: String? = nil, roundingRule: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {

@@ -10,10 +10,14 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 专项↔项目关联行 */
 public struct SpecialtyObjectLink: Codable, JSONEncodable, Hashable {
 
+    /** 检测专项 code */
     public var inspectionSpecialtyCode: String
+    /** 检测项目 code */
     public var inspectionObjectCode: String
+    /** 备注 */
     public var remark: String?
 
     public init(inspectionSpecialtyCode: String, inspectionObjectCode: String, remark: String? = nil) {

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 资质能力等级（项目-参数关联上标注） */
 public enum QualificationLevel: String, Codable, CaseIterable {
     case qualified = "QUALIFIED"
     case restricted = "RESTRICTED"

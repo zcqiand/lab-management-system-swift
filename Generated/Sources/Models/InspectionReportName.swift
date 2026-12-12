@@ -10,16 +10,26 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 报告名称（检测报告模板的字典条目，接样单 categoryCode 引用） */
 public struct InspectionReportName: Codable, JSONEncodable, Hashable {
 
+    /** 报告名称 code（主键） */
     public var code: String
+    /** 报告名称简称 */
     public var name: String
+    /** 报告全称 */
     public var fullName: String?
+    /** 报告模板路径 */
     public var templatePath: String?
+    /** 汇总表用名称 */
     public var summaryName: String?
+    /** 描述 */
     public var description: String?
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, name: String, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, description: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {

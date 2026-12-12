@@ -10,18 +10,30 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测项目（挂在专项下，来源标准原文的项目条目） */
 public struct InspectionObject: Codable, JSONEncodable, Hashable {
 
+    /** 项目 code（主键） */
     public var code: String
+    /** 所属检测专项 code（逻辑 FK → inspection_specialties） */
     public var inspectionSpecialtyCode: String
+    /** 来源项目编号（标准原文条目号） */
     public var sourceProjectNo: String
+    /** 来源项目名称（标准原文条目名） */
     public var sourceProjectName: String
+    /** 项目名称 */
     public var name: String
+    /** 是否资质可选项目 */
     public var isOptionalForQualification: Bool
+    /** 是否官方项目 */
     public var isOfficial: Bool
+    /** 是否启用 */
     public var enabled: Bool
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, inspectionSpecialtyCode: String, sourceProjectNo: String, sourceProjectName: String, name: String, isOptionalForQualification: Bool, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {

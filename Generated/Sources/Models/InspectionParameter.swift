@@ -10,14 +10,22 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测参数（最小检测粒度，计算方法/技术要求/检测记录的挂靠点） */
 public struct InspectionParameter: Codable, JSONEncodable, Hashable {
 
+    /** 参数 code（主键） */
     public var code: String
+    /** 参数名称 */
     public var name: String
+    /** 计量单位 */
     public var unit: String?
+    /** 来源类型（官方/自建） */
     public var sourceType: InspectionParameterSourceType
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, name: String, unit: String? = nil, sourceType: InspectionParameterSourceType, sortOrder: Int, createdAt: String, updatedAt: String) {

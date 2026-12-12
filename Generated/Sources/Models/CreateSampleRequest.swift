@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建样品请求（字段语义同 Sample 实体） */
 public struct CreateSampleRequest: Codable, JSONEncodable, Hashable {
 
     public var receiptId: String

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 接样单检测结果 */
 public enum ReceiptResult: String, Codable, CaseIterable {
     case pass = "pass"
     case fail = "fail"

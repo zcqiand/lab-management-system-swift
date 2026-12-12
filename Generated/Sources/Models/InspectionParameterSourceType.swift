@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测参数来源类型 */
 public enum InspectionParameterSourceType: String, Codable, CaseIterable {
     case official = "official"
     case custom = "custom"

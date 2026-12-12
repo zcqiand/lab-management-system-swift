@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建技术要求请求（复合主键三键必填；字段语义同实体） */
 public struct CreateTechnicalRequirementRequest: Codable, JSONEncodable, Hashable {
 
     public var inspectionObjectCode: String

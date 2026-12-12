@@ -10,28 +10,50 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 样品（挂在接样单下，数据录入与检测记录的载体） */
 public struct Sample: Codable, JSONEncodable, Hashable {
 
+    /** 样品 ID */
     public var id: String
+    /** 租户 ID */
     public var tenantId: String
+    /** 所属接样单 ID（逻辑 FK → sample_receipts） */
     public var receiptId: String
+    /** 样品编号（业务唯一标识，如 YP-2026-0001） */
     public var sampleCode: String
+    /** 样品名称 */
     public var sampleName: String?
+    /** 型号（逻辑引用 M04 检测字典型号码表，不强制） */
     public var model: String?
+    /** 规格（逻辑引用 M04 规格码表） */
     public var specification: String?
+    /** 等级（逻辑引用 M04 等级码表） */
     public var grade: String?
+    /** 品牌（逻辑引用 M04 品牌码表） */
     public var brand: String?
+    /** 生产单位 */
     public var manufacturer: String?
+    /** 结构部位 */
     public var structuralPart: String?
+    /** 代表数量（该样品代表的工程量，如 250 m³） */
     public var representQuantity: String?
+    /** 样品数量 */
     public var sampleQuantity: String?
+    /** 批号 */
     public var batchNumber: String?
+    /** 供应单位 */
     public var supplyUnit: String?
+    /** 进场日期 */
     public var arrivalDate: String?
+    /** 取样日期 */
     public var samplingDate: String?
+    /** 扩展属性（jsonb；报告名称级界面 ReportNameInterface 采集面落此） */
     public var ext: [String: String]
+    /** 备注 */
     public var remark: String?
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(id: String, tenantId: String, receiptId: String, sampleCode: String, sampleName: String? = nil, model: String? = nil, specification: String? = nil, grade: String? = nil, brand: String? = nil, manufacturer: String? = nil, structuralPart: String? = nil, representQuantity: String? = nil, sampleQuantity: String? = nil, batchNumber: String? = nil, supplyUnit: String? = nil, arrivalDate: String? = nil, samplingDate: String? = nil, ext: [String: String], remark: String? = nil, createdAt: String, updatedAt: String) {

@@ -10,9 +10,12 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 标准↔参数关联行（该标准下定义的参数） */
 public struct StandardParameterLink: Codable, JSONEncodable, Hashable {
 
+    /** 检测标准 code */
     public var inspectionStandardCode: String
+    /** 检测参数 code */
     public var inspectionParameterCode: String
 
     public init(inspectionStandardCode: String, inspectionParameterCode: String) {

@@ -10,12 +10,18 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 项目↔参数关联行（携带资质等级与出处页码） */
 public struct ObjectParameterLink: Codable, JSONEncodable, Hashable {
 
+    /** 检测项目 code */
     public var inspectionObjectCode: String
+    /** 检测参数 code */
     public var inspectionParameterCode: String
+    /** 资质能力等级 */
     public var qualificationLevel: QualificationLevel
+    /** 标准原文出处页码 */
     public var sourcePage: Int?
+    /** 备注 */
     public var remark: String?
 
     public init(inspectionObjectCode: String, inspectionParameterCode: String, qualificationLevel: QualificationLevel, sourcePage: Int? = nil, remark: String? = nil) {

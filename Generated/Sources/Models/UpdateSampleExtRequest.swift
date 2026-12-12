@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 样品扩展属性整体替换请求（PUT 语义：整体覆盖，非合并） */
 public struct UpdateSampleExtRequest: Codable, JSONEncodable, Hashable {
 
     public var ext: [String: String]

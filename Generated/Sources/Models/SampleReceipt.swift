@@ -10,53 +10,100 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 接样单（M03 流程主实体，试验流程 8 阶段状态机 + 报告字段并入） */
 public struct SampleReceipt: Codable, JSONEncodable, Hashable {
 
+    /** 接样单 ID */
     public var id: String
+    /** 租户 ID */
     public var tenantId: String
+    /** 所属合同 ID（逻辑 FK → contracts） */
     public var contractId: String
+    /** 委托编号 */
     public var commissionCode: String
+    /** 委托日期 */
     public var commissionDate: String
+    /** 委托登记编号 */
     public var commissionRegisterCode: String?
+    /** 委托登记日期 */
     public var commissionRegisterDate: String?
+    /** 检测类别 code（逻辑引用 M06 报告名称，不强制） */
     public var categoryCode: String
+    /** 工程名称 */
     public var projectName: String?
+    /** 委托单位 */
     public var clientUnit: String?
+    /** 建设单位 */
     public var buildingUnit: String?
+    /** 监理单位 */
     public var supervisorUnit: String?
+    /** 施工单位 */
     public var constructionUnit: String?
+    /** 见证单位 */
     public var witnessUnit: String?
+    /** 取样地点 */
     public var samplingLocation: String?
+    /** 见证人 */
     public var witness: String?
+    /** 见证人电话 */
     public var witnessPhone: String?
+    /** 取样人 */
     public var inspector: String?
+    /** 取样人电话 */
     public var inspectorPhone: String?
+    /** 接样人 */
     public var receivedBy: String
+    /** 样品来源 */
     public var sampleSource: String
+    /** 检测类别（业务分类文案） */
     public var testCategory: String
+    /** 检测环境 */
     public var testEnvironment: String?
+    /** 主要设备 */
     public var mainEquipment: String?
+    /** 检测人员 */
     public var testOperator: String?
+    /** 检测开始日期 */
     public var testStartDate: String?
+    /** 检测结束日期 */
     public var testEndDate: String?
+    /** 原始记录编号 */
     public var originalRecordNo: String?
+    /** 复验方式 */
     public var retestMode: RetestMode?
+    /** 备注 */
     public var remark: String?
+    /** 判定依据标准 code 数组 */
     public var judgmentBasis: [String]?
+    /** 检测依据标准 code 数组 */
     public var testingBasis: [String]?
+    /** 检测参数 code 数组 */
     public var testParameters: [String]?
+    /** 试验流程状态（8 阶段状态机） */
     public var flowStatus: FlowStatus
+    /** 流程历史（动作流水，append-only） */
     public var flowHistory: [FlowHistoryEntry]
+    /** 最近一次提交人 */
     public var lastSubmittedBy: String?
+    /** 检测任务负责人 ID */
     public var assigneeId: String?
+    /** 检测任务负责人姓名 */
     public var assigneeName: String?
+    /** 计划检测日期 */
     public var plannedTestDate: String?
+    /** 报告编号 */
     public var reportCode: String?
+    /** 报告日期 */
     public var reportDate: String?
+    /** 报告结论 */
     public var conclusion: String?
+    /** 检测结果（通过/不通过/未评定） */
     public var result: ReceiptResult?
+    /** 报告签发时间 */
     public var issuedAt: String?
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(id: String, tenantId: String, contractId: String, commissionCode: String, commissionDate: String, commissionRegisterCode: String? = nil, commissionRegisterDate: String? = nil, categoryCode: String, projectName: String? = nil, clientUnit: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, constructionUnit: String? = nil, witnessUnit: String? = nil, samplingLocation: String? = nil, witness: String? = nil, witnessPhone: String? = nil, inspector: String? = nil, inspectorPhone: String? = nil, receivedBy: String, sampleSource: String, testCategory: String, testEnvironment: String? = nil, mainEquipment: String? = nil, testOperator: String? = nil, testStartDate: String? = nil, testEndDate: String? = nil, originalRecordNo: String? = nil, retestMode: RetestMode? = nil, remark: String? = nil, judgmentBasis: [String]? = nil, testingBasis: [String]? = nil, testParameters: [String]? = nil, flowStatus: FlowStatus, flowHistory: [FlowHistoryEntry], lastSubmittedBy: String? = nil, assigneeId: String? = nil, assigneeName: String? = nil, plannedTestDate: String? = nil, reportCode: String? = nil, reportDate: String? = nil, conclusion: String? = nil, result: ReceiptResult? = nil, issuedAt: String? = nil, createdAt: String, updatedAt: String) {

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建参数界面请求（字段语义同 ParamInterface 实体） */
 public struct CreateParamInterfaceRequest: Codable, JSONEncodable, Hashable {
 
     public var code: String

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建接样单请求（字段语义同 SampleReceipt 实体；流程状态由服务端初始化） */
 public struct CreateSampleReceiptRequest: Codable, JSONEncodable, Hashable {
 
     public var contractId: String

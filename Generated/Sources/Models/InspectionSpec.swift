@@ -10,15 +10,24 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 规格码表（M04 四码表之一） */
 public struct InspectionSpec: Codable, JSONEncodable, Hashable {
 
+    /** 规格 code（主键） */
     public var code: String
+    /** 租户 ID */
     public var tenantId: String
+    /** 归属检测对象 code（逻辑 FK → inspection_objects，不强制） */
     public var inspectionObjectCode: String?
+    /** 规格名称 */
     public var name: String
+    /** 备注 */
     public var remark: String?
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, tenantId: String, inspectionObjectCode: String? = nil, name: String, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {

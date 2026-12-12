@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建合同请求（字段语义同 Contract 实体） */
 public struct CreateContractRequest: Codable, JSONEncodable, Hashable {
 
     public var contractCode: String

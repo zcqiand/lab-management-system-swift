@@ -10,19 +10,30 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测记录（样品 × 检测参数一条实测记录，动态表单采集原值落 ext） */
 public struct TestRecord: Codable, JSONEncodable, Hashable {
 
+    /** 记录 ID */
     public var id: String
+    /** 租户 ID */
     public var tenantId: String
+    /** 所属样品 ID（逻辑 FK → samples） */
     public var sampleId: String
+    /** 检测参数 code（逻辑引用 M06，不强制） */
     public var parameterCode: String
+    /** 检测依据标准 code（逻辑引用 M06，不强制） */
     public var standardCode: String?
     /** 动态表单采集数据（key-value 原值 + 计算产物快照），缺省 {}。 */
     public var ext: [String: AnyCodable]
+    /** 技术要求快照（录入时点的要求文案，报告/列表直读） */
     public var requirement: String
+    /** 实测结果快照 */
     public var result: String
+    /** 判定结论快照（自动/人工判定产物） */
     public var verdict: String?
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(id: String, tenantId: String, sampleId: String, parameterCode: String, standardCode: String? = nil, ext: [String: AnyCodable], requirement: String, result: String, verdict: String? = nil, createdAt: String, updatedAt: String) {

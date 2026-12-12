@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 判定比较符 */
 public enum RequirementComparison: String, Codable, CaseIterable {
     case gte = "≥"
     case lte = "≤"

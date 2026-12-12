@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 四码表通用更新请求（仅传字段更新；code 主键不可改） */
 public struct UpdateCatalogEntryRequest: Codable, JSONEncodable, Hashable {
 
     public var inspectionObjectCode: String?

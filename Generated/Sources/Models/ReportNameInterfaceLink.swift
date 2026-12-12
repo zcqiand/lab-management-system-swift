@@ -10,9 +10,12 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 报告名称↔界面关联行 */
 public struct ReportNameInterfaceLink: Codable, JSONEncodable, Hashable {
 
+    /** 报告名称 code */
     public var reportNameCode: String
+    /** 报告名称界面 code */
     public var reportNameInterfaceCode: String
 
     public init(reportNameCode: String, reportNameInterfaceCode: String) {

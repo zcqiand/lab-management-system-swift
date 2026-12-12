@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 技术要求核验状态 */
 public enum RequirementVerificationStatus: String, Codable, CaseIterable {
     case draft = "draft"
     case reviewed = "reviewed"

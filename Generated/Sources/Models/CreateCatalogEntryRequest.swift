@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 四码表通用创建请求（brand/model/spec/grade 四表同构复用） */
 public struct CreateCatalogEntryRequest: Codable, JSONEncodable, Hashable {
 
     public var code: String

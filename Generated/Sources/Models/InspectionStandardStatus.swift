@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测标准状态 */
 public enum InspectionStandardStatus: String, Codable, CaseIterable {
     case active = "active"
     case superseded = "superseded"

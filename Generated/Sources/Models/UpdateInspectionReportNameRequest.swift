@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 更新报告名称请求（仅传字段更新；code 主键不可改） */
 public struct UpdateInspectionReportNameRequest: Codable, JSONEncodable, Hashable {
 
     public var name: String?

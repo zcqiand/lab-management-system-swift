@@ -10,11 +10,16 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 项目↔标准关联行（role 区分检测/判定依据） */
 public struct ObjectStandardLink: Codable, JSONEncodable, Hashable {
 
+    /** 检测项目 code */
     public var inspectionObjectCode: String
+    /** 检测标准 code */
     public var inspectionStandardCode: String
+    /** 标准角色 */
     public var role: InspectionStandardRole
+    /** 备注 */
     public var remark: String?
 
     public init(inspectionObjectCode: String, inspectionStandardCode: String, role: InspectionStandardRole, remark: String? = nil) {

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测标准角色（检测依据 / 判定依据） */
 public enum InspectionStandardRole: String, Codable, CaseIterable {
     case testing = "TESTING"
     case judgment = "JUDGMENT"

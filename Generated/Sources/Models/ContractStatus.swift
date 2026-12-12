@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 合同状态 */
 public enum ContractStatus: String, Codable, CaseIterable {
     case active = "active"
     case archived = "archived"

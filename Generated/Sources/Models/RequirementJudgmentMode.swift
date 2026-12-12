@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 判定模式 */
 public enum RequirementJudgmentMode: String, Codable, CaseIterable {
     case automatic = "automatic"
     case manual = "manual"

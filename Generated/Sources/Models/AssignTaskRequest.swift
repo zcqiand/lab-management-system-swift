@@ -10,10 +10,14 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 任务分配请求（分配/改派检测负责人） */
 public struct AssignTaskRequest: Codable, JSONEncodable, Hashable {
 
+    /** 负责人 ID */
     public var assigneeId: String?
+    /** 负责人姓名 */
     public var assigneeName: String?
+    /** 计划检测日期 */
     public var plannedTestDate: String?
 
     public init(assigneeId: String? = nil, assigneeName: String? = nil, plannedTestDate: String? = nil) {

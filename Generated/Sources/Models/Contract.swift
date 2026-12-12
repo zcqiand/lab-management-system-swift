@@ -10,28 +10,50 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测委托合同（M02 委托登记主实体） */
 public struct Contract: Codable, JSONEncodable, Hashable {
 
+    /** 合同 ID */
     public var id: String
+    /** 租户 ID */
     public var tenantId: String
+    /** 合同编号 */
     public var contractCode: String
+    /** 委托单位 */
     public var clientUnit: String
+    /** 工程名称 */
     public var projectName: String
+    /** 工程地点 */
     public var projectLocation: String?
+    /** 施工单位 */
     public var constructionUnit: String
+    /** 检测专项 code（逻辑引用 M06 检测专项，不强制） */
     public var inspectionSpecialtyCode: String?
+    /** 建设单位 */
     public var buildingUnit: String?
+    /** 监理单位 */
     public var supervisorUnit: String?
+    /** 送样人员 */
     public var inspectionPerson: String?
+    /** 送样人员电话 */
     public var inspectionPhone: String?
+    /** 见证单位 */
     public var witnessUnit: String
+    /** 见证人 */
     public var witness: String
+    /** 见证人电话 */
     public var witnessPhone: String?
+    /** 联系人 */
     public var contactPerson: String?
+    /** 联系电话 */
     public var contactPhone: String?
+    /** 签订日期 */
     public var entrustedDate: String?
+    /** 合同状态 */
     public var status: ContractStatus
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(id: String, tenantId: String, contractCode: String, clientUnit: String, projectName: String, projectLocation: String? = nil, constructionUnit: String, inspectionSpecialtyCode: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, inspectionPerson: String? = nil, inspectionPhone: String? = nil, witnessUnit: String, witness: String, witnessPhone: String? = nil, contactPerson: String? = nil, contactPhone: String? = nil, entrustedDate: String? = nil, status: ContractStatus, createdAt: String, updatedAt: String) {

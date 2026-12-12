@@ -10,32 +10,58 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 技术要求（检测对象×参数×判定标准三元组的限值定义，复合主键） */
 public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
 
+    /** 检测对象 code（复合主键之一） */
     public var inspectionObjectCode: String
+    /** 检测参数 code（复合主键之一） */
     public var inspectionParameterCode: String
+    /** 判定依据标准 code（复合主键之一） */
     public var judgmentStandardCode: String
+    /** 适用条件（条件表达式，命中才适用本要求） */
     public var conditions: String?
+    /** 值类型 */
     public var valueType: RequirementValueType
+    /** 限值下界（numeric/range 用；小数精度见 DB 列定义） */
     public var minValue: Double?
+    /** 限值上界（numeric/range 用） */
     public var maxValue: Double?
+    /** 目标值（string 型要求的目标文案） */
     public var targetValue: String?
+    /** 求值表达式（formula 型） */
     public var expression: String?
+    /** 计量单位 */
     public var unit: String?
+    /** 判定比较符 */
     public var comparison: RequirementComparison
+    /** 判定模式 */
     public var judgmentMode: RequirementJudgmentMode
+    /** 核验状态 */
     public var verificationStatus: RequirementVerificationStatus
+    /** 标准原文条款号（溯源） */
     public var clause: String?
+    /** 标准原文出处页码（溯源） */
     public var sourcePage: Int?
+    /** 来源语料哈希（导入版本比对） */
     public var sourceHash: String?
+    /** 适用品牌（逻辑引用 M04 品牌码表；空=不限） */
     public var brand: String?
+    /** 适用型号（逻辑引用 M04 型号码表；空=不限） */
     public var model: String?
+    /** 适用等级（逻辑引用 M04 等级码表；空=不限） */
     public var grade: String?
+    /** 适用规格（逻辑引用 M04 规格码表；空=不限） */
     public var spec: String?
+    /** 筛孔/筛径等附加维度（如砂筛析） */
     public var sieve: String?
+    /** 备注 */
     public var remark: String?
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType, minValue: Double? = nil, maxValue: Double? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison, judgmentMode: RequirementJudgmentMode, verificationStatus: RequirementVerificationStatus, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {

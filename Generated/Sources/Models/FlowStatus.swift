@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 试验流程 8 阶段状态 */
 public enum FlowStatus: String, Codable, CaseIterable {
     case receiving = "receiving"
     case taskAssignment = "task_assignment"

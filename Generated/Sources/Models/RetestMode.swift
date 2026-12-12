@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 复验方式 */
 public enum RetestMode: String, Codable, CaseIterable {
     case `none` = "none"
     case double = "double"

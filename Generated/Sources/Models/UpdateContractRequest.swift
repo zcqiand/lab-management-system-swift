@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 更新合同请求（仅传字段更新，未传字段保持不变） */
 public struct UpdateContractRequest: Codable, JSONEncodable, Hashable {
 
     public var contractCode: String?

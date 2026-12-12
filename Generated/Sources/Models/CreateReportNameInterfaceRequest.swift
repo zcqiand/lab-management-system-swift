@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建报告名称界面请求（字段语义同 ReportNameInterface 实体） */
 public struct CreateReportNameInterfaceRequest: Codable, JSONEncodable, Hashable {
 
     public var code: String

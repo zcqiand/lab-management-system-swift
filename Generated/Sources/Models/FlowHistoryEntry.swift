@@ -10,13 +10,20 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 流程历史条目（flow_history jsonb 数组元素，append-only） */
 public struct FlowHistoryEntry: Codable, JSONEncodable, Hashable {
 
+    /** 动作类型 */
     public var action: FlowAction
+    /** 动作前阶段 */
     public var from: FlowStatus
+    /** 动作后阶段 */
     public var to: FlowStatus
+    /** 操作人 */
     public var `operator`: String
+    /** 动作时间 */
     public var at: String
+    /** 退回/撤回原因 */
     public var reason: String?
 
     public init(action: FlowAction, from: FlowStatus, to: FlowStatus, `operator`: String, at: String, reason: String? = nil) {

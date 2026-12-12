@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建检测记录请求（字段语义同 TestRecord 实体） */
 public struct CreateTestRecordRequest: Codable, JSONEncodable, Hashable {
 
     public var sampleId: String

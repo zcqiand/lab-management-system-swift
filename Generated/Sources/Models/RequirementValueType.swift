@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 技术要求值类型 */
 public enum RequirementValueType: String, Codable, CaseIterable {
     case numeric = "numeric"
     case string = "string"

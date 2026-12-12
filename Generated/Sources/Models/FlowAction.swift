@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 流程动作 */
 public enum FlowAction: String, Codable, CaseIterable {
     case submit = "submit"
     case `return` = "return"

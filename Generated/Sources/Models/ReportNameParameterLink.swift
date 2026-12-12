@@ -10,10 +10,14 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 报告名称↔参数关联行 */
 public struct ReportNameParameterLink: Codable, JSONEncodable, Hashable {
 
+    /** 报告名称 code */
     public var reportNameCode: String
+    /** 检测参数 code */
     public var inspectionParameterCode: String
+    /** 备注 */
     public var remark: String?
 
     public init(reportNameCode: String, inspectionParameterCode: String, remark: String? = nil) {

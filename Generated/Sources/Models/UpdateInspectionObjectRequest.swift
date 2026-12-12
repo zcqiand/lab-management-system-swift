@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 更新检测项目请求（仅传字段更新；code 主键不可改） */
 public struct UpdateInspectionObjectRequest: Codable, JSONEncodable, Hashable {
 
     public var inspectionSpecialtyCode: String?

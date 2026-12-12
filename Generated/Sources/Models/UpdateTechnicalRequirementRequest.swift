@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 更新技术要求请求（复合主键三键定位、不可改；仅传字段更新） */
 public struct UpdateTechnicalRequirementRequest: Codable, JSONEncodable, Hashable {
 
     public var conditions: String?

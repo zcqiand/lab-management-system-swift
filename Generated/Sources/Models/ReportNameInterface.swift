@@ -10,16 +10,22 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 报告名称级样品扩展属性界面（schema 驱动动态表单，采集数据落 samples.ext） */
 public struct ReportNameInterface: Codable, JSONEncodable, Hashable {
 
+    /** 界面 code（主键） */
     public var code: String
+    /** 界面名称 */
     public var name: String?
+    /** 描述 */
     public var description: String?
     /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
     public var version: Int
     /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
     public var config: [String: AnyCodable]?
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, name: String? = nil, description: String? = nil, version: Int, config: [String: AnyCodable]? = nil, createdAt: String, updatedAt: String) {

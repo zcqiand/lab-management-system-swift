@@ -10,11 +10,16 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 流程批量动作请求（提交/退回/撤回，对 ids 逐单生效） */
 public struct FlowActionRequest: Codable, JSONEncodable, Hashable {
 
+    /** 接样单 ID 列表 */
     public var ids: [String]
+    /** 流程动作 */
     public var action: FlowAction
+    /** 操作人（写入流程历史） */
     public var `operator`: String
+    /** 退回/撤回原因 */
     public var reason: String?
 
     public init(ids: [String], action: FlowAction, `operator`: String, reason: String? = nil) {

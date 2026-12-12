@@ -10,10 +10,14 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 参数↔界面关联行（可选挂报告名称与检测依据） */
 public struct ParamInterfaceLink: Codable, JSONEncodable, Hashable {
 
+    /** 检测参数 code */
     public var inspectionParameterCode: String
+    /** 参数界面 code */
     public var paramInterfaceCode: String
+    /** 关联报告名称 code（可空） */
     public var reportNameCode: String?
     /** 绑定的检测依据 code，可空=不限依据。 */
     public var inspectionStandardCode: String?

@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 创建检测项目请求（字段语义同 InspectionObject 实体） */
 public struct CreateInspectionObjectRequest: Codable, JSONEncodable, Hashable {
 
     public var code: String

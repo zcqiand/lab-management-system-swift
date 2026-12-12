@@ -10,15 +10,24 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测专项（能力字典顶层分类） */
 public struct InspectionSpecialty: Codable, JSONEncodable, Hashable {
 
+    /** 专项 code（主键） */
     public var code: String
+    /** 官方编号（资质认定证书附表编号等） */
     public var officialNo: String
+    /** 专项名称 */
     public var name: String
+    /** 是否官方专项 */
     public var isOfficial: Bool
+    /** 是否启用 */
     public var enabled: Bool
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, officialNo: String, name: String, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {

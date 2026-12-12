@@ -10,11 +10,16 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 流程批量动作逐单结果 */
 public struct FlowActionResult: Codable, JSONEncodable, Hashable {
 
+    /** 接样单 ID */
     public var id: String
+    /** 本单动作是否成功 */
     public var ok: Bool
+    /** 失败原因（ok=false 时给出） */
     public var message: String?
+    /** 动作后的流程状态 */
     public var flowStatus: FlowStatus?
 
     public init(id: String, ok: Bool, message: String? = nil, flowStatus: FlowStatus? = nil) {

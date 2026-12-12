@@ -10,16 +10,26 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 检测标准（试验方法/判定依据的标准条目，语料导入与手工维护双入口） */
 public struct InspectionStandard: Codable, JSONEncodable, Hashable {
 
+    /** 标准 code（主键） */
     public var code: String
+    /** 标准名称（含编号，如 GB/T 50081-2019） */
     public var name: String
+    /** 版本号 */
     public var version: String?
+    /** 标准状态 */
     public var status: InspectionStandardStatus
+    /** 来源语料文档 ID（语料导入溯源；手工建为空） */
     public var sourceDocumentId: String?
+    /** 来源语料哈希（导入版本比对） */
     public var sourceHash: String?
+    /** 排序号 */
     public var sortOrder: Int
+    /** 创建时间 */
     public var createdAt: String
+    /** 更新时间 */
     public var updatedAt: String
 
     public init(code: String, name: String, version: String? = nil, status: InspectionStandardStatus, sourceDocumentId: String? = nil, sourceHash: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {

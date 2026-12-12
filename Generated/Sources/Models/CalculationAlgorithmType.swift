@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** 计算算法类型 */
 public enum CalculationAlgorithmType: String, Codable, CaseIterable {
     case simpleAvg = "simple_avg"
     case compressiveStrength = "compressive_strength"
