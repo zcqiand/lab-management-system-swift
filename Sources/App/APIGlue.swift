@@ -1,4 +1,5 @@
 import CoreKit
+import Foundation
 import LabSharedGenerated
 
 // REQ-2026-002 T-3：App 层 API 胶水——生成层 completion 回调 → async 桥，
@@ -10,8 +11,16 @@ enum APIGlue {
     /// 本层只识别 401，不感知 SwiftUI / SessionStore。
     static var onUnauthorized: (() -> Void)?
 
+    /// 原生登录端点路径（401 语义批 T5 S2）：登录失败本身不该清会话——
+    /// 那会把正在登录的用户打回登录页；登录 401 由 AuthViewModel 呈 failed
+    /// 文案（S1）。业务端点 401 照常触发回调。
+    static func isNativeLoginPath(_ url: URL?) -> Bool {
+        url?.path.contains("/api/auth/native-login") ?? false
+    }
+
     /// RequestBuilder.execute completion → async/await（取 Response.body）。
     /// 401 统一在这层拦截：先触发回调再原样上抛，调用方照常收到失败。
+    /// 401 语义批 T5 S2：原生登录路径的 401 不触发回调（业务端点不豁免）。
     static func run<T>(_ build: () -> RequestBuilder<T>) async throws -> T {
         do {
             let builder = build()
@@ -20,7 +29,8 @@ enum APIGlue {
             }
             return response.body
         } catch let error as ErrorResponse {
-            if case .error(401, _, _, _) = error {
+            if case .error(401, _, let urlResponse, _) = error,
+               !isNativeLoginPath((urlResponse as? HTTPURLResponse)?.url) {
                 onUnauthorized?()
             }
             throw error
