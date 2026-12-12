@@ -1,64 +1,64 @@
-# 建筑工程实验室管理系统 · SwiftUI iOS 前端
+# Construction Engineering Laboratory Management System · SwiftUI iOS Frontend
 
-简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-建筑工程实验室管理系统的 SwiftUI iOS 前端 —— **仅 M03 实验过程管理**。需求与 API 基线 = `lab-management-system-shared` TypeSpec SSOT；react 仓仅为 UI/交互参照实现。
+The SwiftUI iOS frontend of the Construction Engineering Laboratory Management System — **M03 laboratory process management only**. Requirements and API baseline = the `lab-management-system-shared` TypeSpec SSOT; the react repo serves only as a UI/interaction reference implementation.
 
-本仓**不绑书稿**：技术栈基线（Xcode 16.2 + Swift 6.0 + iOS 18 SDK，受构建机 Intel Air / macOS 14.5 天花板约束）。API 面只认 `lab-management-system-shared` TypeSpec 生成物（openapi.yaml → Swift client），后端可在 nextjs / springboot / aspnetcore 之间切换。
+This repo is **not bound to any book manuscript**: tech-stack baseline (Xcode 16.2 + Swift 6.0 + iOS 18 SDK, constrained by the build machine's Intel Air / macOS 14.5 ceiling). The API surface only accepts artifacts generated from the `lab-management-system-shared` TypeSpec (openapi.yaml → Swift client); the backend can be switched among nextjs / springboot / aspnetcore.
 
-## 快速开始
+## Quick Start
 
 ```bash
-# 本机 Windows：无 Swift 工具链，只有 suite 门禁（L0/L5）
-python scripts/gate.py -p lab-management-system-swift   # 在 suite 根目录跑
+# On the local Windows machine: no Swift toolchain, only the suite gate (L0/L5)
+python scripts/gate.py -p lab-management-system-swift   # run from the suite root
 
-# 真构建在构建机 home-mac（Tailscale）：Xcode 16.2 + Swift 6.0
-git push && ssh home-mac "git -C <仓路径> pull && swift build && swift test"
+# Real builds happen on the build machine home-mac (Tailscale): Xcode 16.2 + Swift 6.0
+git push && ssh home-mac "git -C <repo path> pull && swift build && swift test"
 ```
 
-## 功能特性
+## Features
 
-范围裁剪（2026-09-27）：本仓只做 **M03 实验过程管理**（接样 → 任务分配 → 数据录入 → 审核 → 批准 → 发放 → 归档，8 F）。需求与 API 基线 = shared TypeSpec SSOT；react 仓其余模块不在本仓范围，M/F 编号沿用家族功能树（react 功能树 = shared BASE 双账本）便于跨仓对照（见 `docs/functions/function-tree.md`，全部 `规划`）。
+Scope trim (2026-09-27): this repo only implements **M03 laboratory process management** (sample receipt → task assignment → data entry → review → approval → issuance → archiving, 8 F). Requirements and API baseline = the shared TypeSpec SSOT; the other modules of the react repo are out of scope here. M/F numbering follows the family function tree (the react function tree = the shared BASE double ledger) for easy cross-repo comparison (see `docs/functions/function-tree.md`, all `planned`).
 
-## 技术栈
+## Tech Stack
 
-| 技术 | 版本 |
+| Technology | Version |
 | :--- | :--- |
-| Xcode | 16.2（构建机 home-mac，Intel Air / macOS 14.5） |
+| Xcode | 16.2 (build machine home-mac, Intel Air / macOS 14.5) |
 | Swift | 6.0 |
 | SwiftUI | iOS 18 SDK |
-| 门禁档 | generic（L0/L5；L2/L4 待接 home-mac 远程命令） |
+| Gate profile | generic (L0/L5; L2/L4 pending home-mac remote command integration) |
 
-> 依赖版本与 `version-lock.json` 的 `version_lock` 一致，不引入 lock 外的库。
+> Dependency versions match the `version_lock` in `version-lock.json`; do not introduce libraries outside the lock.
 
-## 需求基线
+## Requirements Baseline
 
-- **需求与 API 基线 = `lab-management-system-shared` TypeSpec SSOT**：行为规格读 `tsp/*.tsp`，API client 只用 shared 仓 `generated/openapi/openapi.yaml` 生成的 Swift 代码（禁手写接口层，suite 硬规则 §4）。
-- 范围：仅 M03 实验过程管理 8 F；M/F 编号沿用 react 仓功能树（同 shared BASE 双账本），便于跨仓对照。
-- UI/交互参照：`../lab-management-system-react`（参照实现，非基线）。
+- **Requirements and API baseline = the `lab-management-system-shared` TypeSpec SSOT**: read behavioral specs from `tsp/*.tsp`; the API client must only use Swift code generated from the shared repo's `generated/openapi/openapi.yaml` (no hand-written interface layer, suite hard rule §4).
+- Scope: M03 laboratory process management only, 8 F; M/F numbering follows the react repo's function tree (same shared BASE double ledger) for easy cross-repo comparison.
+- UI/interaction reference: `../lab-management-system-react` (reference implementation, not the baseline).
 
-## 配套书籍及章节映射
+## Companion Books and Chapter Mapping
 
-> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+> When this case repo is later bound to other books, add a new book subsection under this section.
 
-### 书一《Swift从入门到项目实践》（第二部分）
+### Book 1: "Swift: From Basics to Real-World Projects" (Part Two)
 
-- 书稿定位：xr-know-013，第 24、25、28、29、30、31 章正文代码块挂本仓 `source=` 锚点
-- 配套版本：`v0.1.1-20261004`（registry 冻结 tag，代码以此为准）
+- Manuscript location: xr-know-013; code blocks in chapters 24, 25, 28, 29, 30, and 31 anchor to this repo via `source=`
+- Companion version: `v0.1.1-20261004` (registry frozen tag; the code follows this)
 
-| 章 | 章题 | 对应源文件 |
+| Chapter | Chapter Title | Corresponding Source Files |
 | :--- | :--- | :--- |
-| 24 | 列表与导航：接样单列表、详情页与流程时间线 | `Sources/App/ReceiptDetailView.swift` |
-| 25 | 表单与校验：新建、编辑与删除接样单 | `Sources/App/ReceiptFormView.swift` + `Sources/App/APIGlue.swift` |
-| 28 | 网络请求：URLSession 与 REST API | `Sources/App/APIGlue.swift` |
-| 29 | JSON 解析与 Codable 模型 | `Sources/App/APIGlue.swift` |
-| 30 | 异步与并发实战 | `Sources/App/APIGlue.swift` |
-| 31 | 登录与会话：原生登录、令牌注入与登出 | `Sources/App/LoginView.swift` + `Sources/CoreKit/APIClient.swift` + `Sources/CoreKit/AuthViewModel.swift` |
+| 24 | Lists and navigation: sample receipt list, detail page, and process timeline | `Sources/App/ReceiptDetailView.swift` |
+| 25 | Forms and validation: creating, editing, and deleting sample receipts | `Sources/App/ReceiptFormView.swift` + `Sources/App/APIGlue.swift` |
+| 28 | Network requests: URLSession and REST API | `Sources/App/APIGlue.swift` |
+| 29 | JSON parsing and Codable models | `Sources/App/APIGlue.swift` |
+| 30 | Async and concurrency in practice | `Sources/App/APIGlue.swift` |
+| 31 | Login and session: native login, token injection, and logout | `Sources/App/LoginView.swift` + `Sources/CoreKit/APIClient.swift` + `Sources/CoreKit/AuthViewModel.swift` |
 
-## 快速链接
+## Quick Links
 
-- [CLAUDE.md](CLAUDE.md) — 开发约定与编码规范
-- [系统架构.md](docs/ARCHITECTURE.md) — 结构 / 边界 / 数据流 / 决策
-- [功能规格.md](docs/functions/function-tree.md) — 功能名称、描述与验收标准
-- [未来开发计划](PLAN.md) — 待办与迭代方向
-- [更新日志](CHANGELOG.md) — 版本变更记录
+- [CLAUDE.md](CLAUDE.md) — development conventions and coding standards
+- [System Architecture](docs/ARCHITECTURE.md) — structure / boundaries / data flow / decisions
+- [Function Spec](docs/functions/function-tree.md) — function names, descriptions, and acceptance criteria
+- [Future Development Plan](PLAN.md) — todos and iteration direction
+- [Changelog](CHANGELOG.md) — version change history

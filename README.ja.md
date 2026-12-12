@@ -1,6 +1,6 @@
 # 建築エンジニアリング実験室管理システム · SwiftUI iOS フロントエンド
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 建築エンジニアリング実験室管理システムの SwiftUI iOS フロントエンド —— **M03 実験プロセス管理のみ**。要件と API の基準 = `lab-management-system-shared` の TypeSpec SSOT。react リポジトリは UI/インタラクションの参照実装にすぎません。
 
