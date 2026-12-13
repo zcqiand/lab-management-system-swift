@@ -11,6 +11,10 @@
 
 ## [Unreleased]
 
+- **码表批② tenantId 摘键 regen 波（2026-12-13，shared 4d42191）**：gen-shared regen
+  生成区增量仅一件——四码表 `InspectionBrand`/`InspectionModel`/`InspectionSpec`/
+  `InspectionGrade` 生成模型摘 `tenantId`（平台级全局共享，DB 无 tenant_id 列）；
+  手写面对四码表零引用零机械修。
 - **401 语义批 T5：登录 401 文案友好化 + APIGlue 登录路径排除（2026-12-12）**：
   - **S1**：`AuthViewModel.message(of:)` 增登录调用点 401 分支——body JSON `message`
     真值优先，缺失/空回退「登录失败，请检查用户名与密码」；**终审修复：范围收回

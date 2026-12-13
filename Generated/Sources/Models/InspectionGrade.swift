@@ -15,8 +15,6 @@ public struct InspectionGrade: Codable, JSONEncodable, Hashable {
 
     /** 等级 code（主键） */
     public var code: String
-    /** 租户 ID */
-    public var tenantId: String
     /** 归属检测对象 code（逻辑 FK → inspection_objects，不强制） */
     public var inspectionObjectCode: String?
     /** 等级名称 */
@@ -30,9 +28,8 @@ public struct InspectionGrade: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, tenantId: String, inspectionObjectCode: String? = nil, name: String, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, inspectionObjectCode: String? = nil, name: String, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
-        self.tenantId = tenantId
         self.inspectionObjectCode = inspectionObjectCode
         self.name = name
         self.remark = remark
@@ -43,7 +40,6 @@ public struct InspectionGrade: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
-        case tenantId
         case inspectionObjectCode
         case name
         case remark
@@ -57,7 +53,6 @@ public struct InspectionGrade: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
-        try container.encode(tenantId, forKey: .tenantId)
         try container.encodeIfPresent(inspectionObjectCode, forKey: .inspectionObjectCode)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(remark, forKey: .remark)
