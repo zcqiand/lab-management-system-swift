@@ -1,22 +1,18 @@
 {
   "schema": 1,
   "project": "lab-management-system-swift",
-  "current_task": "xr-know-013 植锚：10 个 fn-ID 挂 @impl/@entry → 冻结 v0.1.1-20261004 + 重导 handoff（source_index 10/10、all_green=true）",
+  "current_task": "401 语义批 swift 侧（S1+S2）收官完成——35d4d6e(S1 文案 401 分支+S2 isNativeLoginPath 排除)→f9f60d8(修 89d994e regen 既有断裂)→59eb96a(终审修复波: S1 范围收回登录调用点+CHANGELOG 补账)；Mac 复核挂账已清偿（swift test 远程 home-mac 全绿+xcodebuild+模拟器冒烟）；push 等用户点头",
   "done": [
-    "REQ-2026-001~010 除 002（已评审）外全部已上线：功能树 45 行 + 设计映射 36 行 + 台账 README 7 行 + REQ-004~010 文档状态行（004/005 文档此前滞留「已评审」一并校正）+ REQ-010 T-3 收口",
-    "验收前置三项落地：ATS 例外（9870abc）、清单 P2/P3 实证值（95cd8d2）、模拟器已装构建（iPhone 16 2C939AD9，SSO 配置段截图实证）",
-    "P5 saas 白名单跨仓数据变更（saas-shared d294477 / saas-nextjs 92af9e4，saas_dev 重灌实证）+ P6 curl 全链预验证（3a4d90c）",
-    "门：suite 全门绿（L2 build + L4 test 91/91 远端复跑；L5 50 条目引用完整）",
-    "2026-10-03 冻结：门禁重跑 EXIT=0 全绿（L2 build 29.8s + L4 test 12.2s 远程；L5 50 条目引用完整，34 软告警维持待人裁），代码自 9372764 零改动，打首 tag v0.1.0-20261003 并导出 handoff.json",
-    "2026-10-04 xr-know-013 植锚：10 个 fn-ID 挂 @impl/@entry（f622083，纯注释 +10/-0，6 文件 = APIGlue×4 / ReceiptDetailView×2 / ReceiptFormView / LoginView / APIClient / AuthViewModel）→ tag v0.1.1-20261004（v0.1.0 未动）→ export_handoff 重导 source_index 10/10、all_green=true（verified=true；gate 实跑两次全绿：L2 72.8s + L4 22.5s 远程）→ suite gitlink 9f5237e；书侧回执 xr-know-013/case-anchor-delivery-swift.md",
-    "2026-10-04 恢复轮补证：home-mac 归来后单仓 gate EXIT=0（scratch/gate-lab-swift-recovery.log）+ 终局 gate.py --all 内本仓全绿（L2 70.2s + L4 118.3s 远程）——植锚收口零欠账；--all 剩 6 红全在套件/他仓 pre-existing 债（见 next）"
+    "S1: message(of:) 401 分支（body message 真值优先+fallback「登录失败，请检查用户名与密码」）；终审发现泄漏 switchTenant → 59eb96a 加 login: Bool=false 上下文参收回，switchTenant 回归「请求失败（HTTP 401）」+断言级真红钉测 testSwitchTenant401KeepsUnfriendlyShape",
+    "S2: APIGlue.isNativeLoginPath 纯函数+run 401 拦截排除登录路径（业务 401 回调不丢；urlResponse nil 安全默认仍 fire）",
+    "f9f60d8: 修 master HEAD 既有断裂（89d994e regen 契约漏 DataEntry requirementCode 退役+2 fixture），机械零行为变更",
+    "测试: AuthViewModelLoginMessageTests 4 测全绿（3 旧+1 新）；L4 远程 home-mac 全绿（swift test 全量 187s+xcodebuild+模拟器冒烟，GATE_RC=0）",
+    "CHANGELOG [Unreleased] 条目落账（含兄弟仓同步清单: flutter 不动/RN Phase 1 挂账）"
   ],
-  "next": "本仓零欠账。套件级剩债待人裁（均非本仓改动面）：_suite ruff 格式翻转（文件自 8b6ea93 零改动，疑 ruff PATH/版本漂移）、lab-CT SSOT marker 落后 shared HEAD 2 commit、双 rails bundle/rubocop 不在 PATH、lab-nextjs Drizzle PG env 缺、saas-e2e 是否同 lab-e2e 裁 SKIP(excluded-from-all)",
+  "next": "push 等用户点头；本批链 35d4d6e→f9f60d8→59eb96a 三 commit 一体推；并发批 3c1c5be（shared 中文 @doc regen）已独立落链同仓共推；后续挂账: POST body 重放测试候选、URLError 传输层登录失败文案（既存非 401 分支，另批议）",
   "open_questions": [
-    "34 条「已上线但不在任何流程」软告警是否补流程文档待人裁",
-    "saas-console redirectUris 种子漂移待人裁；模拟器 xcodebuild test 段是否回填 L4 待人裁；L4_DB_INJECT_REPOS 是否纳 shared 待人裁",
-    "home-mac Tailscale 掉线频发——remote_gate 内建重试或换构建机仍待裁",
-    "saas-e2e 是否同 lab-e2e 裁 SKIP(excluded-from-all)（5.30 裁定只盖了 lab 侧，--all 期 saas-e2e 必红）；_suite ruff L1 翻转成因（文件零改动）"
+    "URLError 传输层登录失败仍 raw String(describing:)——既存非 401 分支，是否补文案待人裁",
+    "remote_gate.py tar-overlay 同步留已删文件残迹→stale Generated 撞本地件假红（ambiguous type lookup），正解 rm -rf ~/swift-builds/<repo>——已报 harness 修候选"
   ],
   "dont": [
     "iOS 打明文 http 后端必须有 NSAppTransportSecurity 例外（9870abc）：CFBundleURLTypes 在 ≠ ATS 例外在，装上后所有请求 NSURLErrorAppTransportSecurity 即败",
@@ -29,5 +25,5 @@
     "--all 并行轮双 swift 同时 ssh home-mac；Mac 掉线指纹 = remote_gate _sync 的 ssh mkdir exit 255（连 mkdir 都进不去，非编译错）→ 单仓重跑甄别，勿当代码红（2026-10-04 实证：单仓两次全绿后 --all 内 L2 红，ping 100% 丢包）",
     "'bundle' 不是内部或外部命令的 L1 红仓=rails（rubocop），勿误归 nextjs（1004 恢复轮指纹纠偏）；L1 ruff 翻转先 stat mtime + git status 排除文件改动再定性工具漂移（check_align.py 实证：字节未变判定翻转）"
   ],
-  "last_gate_passed_at": "2026-10-04 恢复轮：单仓 + 终局 --all 双证全绿（home-mac 远程 L2 70.2s + L4 118.3s）"
+  "last_gate_passed_at": "2026-12-12T17:10:00+08:00（L4 远程修复后复跑 GATE_RC=0）"
 }

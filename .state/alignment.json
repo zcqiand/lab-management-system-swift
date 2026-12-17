@@ -6,7 +6,7 @@
     "features": 11,
     "items": 36
   },
-  "warnings_total": 34,
+  "warnings_total": 24,
   "warnings": {
     "已上线但不在任何流程且非孤儿白名单": [
       "M00.F02.I01",
@@ -24,22 +24,12 @@
       "M03.F02.I01",
       "M03.F02.I02",
       "M03.F02.I05",
-      "M03.F03.I01",
-      "M03.F03.I02",
-      "M03.F03.I03",
-      "M03.F03.I12",
       "M03.F05.I01",
       "M03.F05.I02",
       "M03.F05.I07",
       "M03.F06.I01",
       "M03.F06.I02",
       "M03.F06.I05",
-      "M03.F07.I01",
-      "M03.F07.I02",
-      "M03.F07.I05",
-      "M03.F08.I01",
-      "M03.F08.I02",
-      "M03.F08.I05",
       "M03.F09.I01",
       "M03.F09.I02",
       "M03.F09.I03"
@@ -60,6 +50,7 @@
         "docs\\design\\design-function-map.md"
       ],
       "tests": [
+        "Tests/CoreKitTests/AuthViewModelLoginMessageTests.swift::AuthViewModelLoginMessageTests.testSwitchTenant401KeepsUnfriendlyShape",
         "Tests/CoreKitTests/AuthViewModelTests.swift::AuthViewModelTests.testSwitchTenantAdoptsNewToken"
       ],
       "entry": []
@@ -153,6 +144,7 @@
         "docs\\design\\design-function-map.md"
       ],
       "tests": [
+        "Tests/CoreKitTests/AuthViewModelLoginMessageTests.swift::AuthViewModelLoginMessageTests.testLogin401WithBodyMessageShowsServerMessage",
         "Tests/CoreKitTests/AuthViewModelTests.swift::AuthViewModelTests.testLoginSuccessAdoptsSessionIntoStore",
         "output\\lab-management-system-contract-test\\tests\\auth.test.ts:3903 (annot)",
         "output\\lab-management-system-contract-test\\tests\\auth.test.ts:4203 (annot)"
@@ -390,7 +382,7 @@
     },
     "M03.F03.I01": {
       "name": "样品 + 检测数据录入页",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-005-data-entry.md"
@@ -407,7 +399,7 @@
     },
     "M03.F03.I02": {
       "name": "保存检测记录",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-005-data-entry.md"
@@ -424,7 +416,7 @@
     },
     "M03.F03.I03": {
       "name": "人工改判 verdict",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-005-data-entry.md"
@@ -440,7 +432,7 @@
     },
     "M03.F03.I12": {
       "name": "数据录入-提交（act 三动作）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-005-data-entry.md"
@@ -554,7 +546,7 @@
     },
     "M03.F07.I01": {
       "name": "发放队列（issuance 阶段）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
@@ -571,7 +563,7 @@
     },
     "M03.F07.I02": {
       "name": "发放（生成报告编号）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
@@ -587,7 +579,7 @@
     },
     "M03.F07.I05": {
       "name": "报告发放-提交（act 三动作）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
@@ -603,7 +595,7 @@
     },
     "M03.F08.I01": {
       "name": "归档队列（archived 阶段）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
@@ -620,7 +612,7 @@
     },
     "M03.F08.I02": {
       "name": "归档完成",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
@@ -636,7 +628,7 @@
     },
     "M03.F08.I05": {
       "name": "报告归档-提交（act 三动作）",
-      "status": "已上线",
+      "status": "已废弃",
       "type": null,
       "requirements": [
         "docs\\requirements\\REQ-2026-006-report-phases.md"
