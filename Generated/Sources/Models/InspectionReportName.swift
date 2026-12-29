@@ -17,14 +17,22 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
     public var code: String
     /** 报告名称简称 */
     public var name: String
+    /** 报告名称简称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var nameI18n: [String: String]?
     /** 报告全称 */
     public var fullName: String?
+    /** 报告全称五语孪生（refdata-i18n ①） */
+    public var fullNameI18n: [String: String]?
     /** 报告模板路径 */
     public var templatePath: String?
     /** 汇总表用名称 */
     public var summaryName: String?
+    /** 汇总表用名称五语孪生（refdata-i18n ①） */
+    public var summaryNameI18n: [String: String]?
     /** 描述 */
     public var description: String?
+    /** 描述五语孪生（refdata-i18n ①） */
+    public var descriptionI18n: [String: String]?
     /** 排序号 */
     public var sortOrder: Int
     /** 创建时间 */
@@ -32,13 +40,17 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, name: String, fullName: String? = nil, templatePath: String? = nil, summaryName: String? = nil, description: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String, nameI18n: [String: String]? = nil, fullName: String? = nil, fullNameI18n: [String: String]? = nil, templatePath: String? = nil, summaryName: String? = nil, summaryNameI18n: [String: String]? = nil, description: String? = nil, descriptionI18n: [String: String]? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
+        self.nameI18n = nameI18n
         self.fullName = fullName
+        self.fullNameI18n = fullNameI18n
         self.templatePath = templatePath
         self.summaryName = summaryName
+        self.summaryNameI18n = summaryNameI18n
         self.description = description
+        self.descriptionI18n = descriptionI18n
         self.sortOrder = sortOrder
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -47,10 +59,14 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
+        case nameI18n
         case fullName
+        case fullNameI18n
         case templatePath
         case summaryName
+        case summaryNameI18n
         case description
+        case descriptionI18n
         case sortOrder
         case createdAt
         case updatedAt
@@ -62,10 +78,14 @@ public struct InspectionReportName: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encodeIfPresent(fullName, forKey: .fullName)
+        try container.encodeIfPresent(fullNameI18n, forKey: .fullNameI18n)
         try container.encodeIfPresent(templatePath, forKey: .templatePath)
         try container.encodeIfPresent(summaryName, forKey: .summaryName)
+        try container.encodeIfPresent(summaryNameI18n, forKey: .summaryNameI18n)
         try container.encodeIfPresent(description, forKey: .description)
+        try container.encodeIfPresent(descriptionI18n, forKey: .descriptionI18n)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)

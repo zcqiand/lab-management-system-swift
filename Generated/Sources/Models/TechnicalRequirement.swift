@@ -33,6 +33,8 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     public var expression: String?
     /** 计量单位 */
     public var unit: String?
+    /** 计量单位五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var unitI18n: [String: String]?
     /** 判定比较符 */
     public var comparison: RequirementComparison
     /** 判定模式 */
@@ -41,6 +43,8 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     public var verificationStatus: RequirementVerificationStatus
     /** 标准原文条款号（溯源） */
     public var clause: String?
+    /** 条款号五语孪生（refdata-i18n ①） */
+    public var clauseI18n: [String: String]?
     /** 标准原文出处页码（溯源） */
     public var sourcePage: Int?
     /** 来源语料哈希（导入版本比对） */
@@ -57,6 +61,8 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     public var sieve: String?
     /** 备注 */
     public var remark: String?
+    /** 备注五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
     /** 排序号 */
     public var sortOrder: Int
     /** 创建时间 */
@@ -64,7 +70,7 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType, minValue: Double? = nil, maxValue: Double? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, comparison: RequirementComparison, judgmentMode: RequirementJudgmentMode, verificationStatus: RequirementVerificationStatus, clause: String? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, judgmentStandardCode: String, conditions: String? = nil, valueType: RequirementValueType, minValue: Double? = nil, maxValue: Double? = nil, targetValue: String? = nil, expression: String? = nil, unit: String? = nil, unitI18n: [String: String]? = nil, comparison: RequirementComparison, judgmentMode: RequirementJudgmentMode, verificationStatus: RequirementVerificationStatus, clause: String? = nil, clauseI18n: [String: String]? = nil, sourcePage: Int? = nil, sourceHash: String? = nil, brand: String? = nil, model: String? = nil, grade: String? = nil, spec: String? = nil, sieve: String? = nil, remark: String? = nil, remarkI18n: [String: String]? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.judgmentStandardCode = judgmentStandardCode
@@ -75,10 +81,12 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         self.targetValue = targetValue
         self.expression = expression
         self.unit = unit
+        self.unitI18n = unitI18n
         self.comparison = comparison
         self.judgmentMode = judgmentMode
         self.verificationStatus = verificationStatus
         self.clause = clause
+        self.clauseI18n = clauseI18n
         self.sourcePage = sourcePage
         self.sourceHash = sourceHash
         self.brand = brand
@@ -87,6 +95,7 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         self.spec = spec
         self.sieve = sieve
         self.remark = remark
+        self.remarkI18n = remarkI18n
         self.sortOrder = sortOrder
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -103,10 +112,12 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         case targetValue
         case expression
         case unit
+        case unitI18n
         case comparison
         case judgmentMode
         case verificationStatus
         case clause
+        case clauseI18n
         case sourcePage
         case sourceHash
         case brand
@@ -115,6 +126,7 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         case spec
         case sieve
         case remark
+        case remarkI18n
         case sortOrder
         case createdAt
         case updatedAt
@@ -134,10 +146,12 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(targetValue, forKey: .targetValue)
         try container.encodeIfPresent(expression, forKey: .expression)
         try container.encodeIfPresent(unit, forKey: .unit)
+        try container.encodeIfPresent(unitI18n, forKey: .unitI18n)
         try container.encode(comparison, forKey: .comparison)
         try container.encode(judgmentMode, forKey: .judgmentMode)
         try container.encode(verificationStatus, forKey: .verificationStatus)
         try container.encodeIfPresent(clause, forKey: .clause)
+        try container.encodeIfPresent(clauseI18n, forKey: .clauseI18n)
         try container.encodeIfPresent(sourcePage, forKey: .sourcePage)
         try container.encodeIfPresent(sourceHash, forKey: .sourceHash)
         try container.encodeIfPresent(brand, forKey: .brand)
@@ -146,6 +160,7 @@ public struct TechnicalRequirement: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(spec, forKey: .spec)
         try container.encodeIfPresent(sieve, forKey: .sieve)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)

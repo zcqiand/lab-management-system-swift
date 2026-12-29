@@ -27,8 +27,12 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
     public var conditions: String?
     /** 修约规则（展示/判定前的数值修约口径） */
     public var roundingRule: String?
+    /** 修约规则五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var roundingRuleI18n: [String: String]?
     /** 备注 */
     public var remark: String?
+    /** 备注五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
     /** 排序号 */
     public var sortOrder: Int
     /** 创建时间 */
@@ -36,7 +40,7 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(inspectionObjectCode: String, inspectionParameterCode: String, testingStandardCode: String? = nil, algorithmType: CalculationAlgorithmType, formula: String? = nil, conditions: String? = nil, roundingRule: String? = nil, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, testingStandardCode: String? = nil, algorithmType: CalculationAlgorithmType, formula: String? = nil, conditions: String? = nil, roundingRule: String? = nil, roundingRuleI18n: [String: String]? = nil, remark: String? = nil, remarkI18n: [String: String]? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.testingStandardCode = testingStandardCode
@@ -44,7 +48,9 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
         self.formula = formula
         self.conditions = conditions
         self.roundingRule = roundingRule
+        self.roundingRuleI18n = roundingRuleI18n
         self.remark = remark
+        self.remarkI18n = remarkI18n
         self.sortOrder = sortOrder
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -58,7 +64,9 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
         case formula
         case conditions
         case roundingRule
+        case roundingRuleI18n
         case remark
+        case remarkI18n
         case sortOrder
         case createdAt
         case updatedAt
@@ -75,7 +83,9 @@ public struct CalculationMethod: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(formula, forKey: .formula)
         try container.encodeIfPresent(conditions, forKey: .conditions)
         try container.encodeIfPresent(roundingRule, forKey: .roundingRule)
+        try container.encodeIfPresent(roundingRuleI18n, forKey: .roundingRuleI18n)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)

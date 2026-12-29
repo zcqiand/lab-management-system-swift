@@ -17,8 +17,12 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
     public var code: String
     /** 参数名称 */
     public var name: String
+    /** 参数名称五语孪生（refdata-i18n ①） */
+    public var nameI18n: [String: String]?
     /** 计量单位 */
     public var unit: String?
+    /** 计量单位五语孪生（refdata-i18n ①） */
+    public var unitI18n: [String: String]?
     /** 来源类型（官方/自建） */
     public var sourceType: InspectionParameterSourceType
     /** 排序号 */
@@ -28,10 +32,12 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, name: String, unit: String? = nil, sourceType: InspectionParameterSourceType, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String, nameI18n: [String: String]? = nil, unit: String? = nil, unitI18n: [String: String]? = nil, sourceType: InspectionParameterSourceType, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
+        self.nameI18n = nameI18n
         self.unit = unit
+        self.unitI18n = unitI18n
         self.sourceType = sourceType
         self.sortOrder = sortOrder
         self.createdAt = createdAt
@@ -41,7 +47,9 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
+        case nameI18n
         case unit
+        case unitI18n
         case sourceType
         case sortOrder
         case createdAt
@@ -54,7 +62,9 @@ public struct InspectionParameter: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encodeIfPresent(unit, forKey: .unit)
+        try container.encodeIfPresent(unitI18n, forKey: .unitI18n)
         try container.encode(sourceType, forKey: .sourceType)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)

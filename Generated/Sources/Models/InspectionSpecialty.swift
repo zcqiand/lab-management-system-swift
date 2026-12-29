@@ -19,6 +19,8 @@ public struct InspectionSpecialty: Codable, JSONEncodable, Hashable {
     public var officialNo: String
     /** 专项名称 */
     public var name: String
+    /** 专项名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；基行有 en，可空=未灌译文的行） */
+    public var nameI18n: [String: String]?
     /** 是否官方专项 */
     public var isOfficial: Bool
     /** 是否启用 */
@@ -30,10 +32,11 @@ public struct InspectionSpecialty: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, officialNo: String, name: String, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, officialNo: String, name: String, nameI18n: [String: String]? = nil, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.officialNo = officialNo
         self.name = name
+        self.nameI18n = nameI18n
         self.isOfficial = isOfficial
         self.enabled = enabled
         self.sortOrder = sortOrder
@@ -45,6 +48,7 @@ public struct InspectionSpecialty: Codable, JSONEncodable, Hashable {
         case code
         case officialNo
         case name
+        case nameI18n
         case isOfficial
         case enabled
         case sortOrder
@@ -59,6 +63,7 @@ public struct InspectionSpecialty: Codable, JSONEncodable, Hashable {
         try container.encode(code, forKey: .code)
         try container.encode(officialNo, forKey: .officialNo)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encode(isOfficial, forKey: .isOfficial)
         try container.encode(enabled, forKey: .enabled)
         try container.encode(sortOrder, forKey: .sortOrder)

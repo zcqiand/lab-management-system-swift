@@ -27,6 +27,8 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
     public var ext: [String: AnyCodable]
     /** 技术要求快照（录入时点的要求文案，报告/列表直读） */
     public var requirement: String
+    /** 技术要求快照五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var requirementI18n: [String: String]?
     /** 实测结果快照 */
     public var result: String
     /** 判定结论快照（自动/人工判定产物） */
@@ -36,7 +38,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, sampleId: String, parameterCode: String, standardCode: String? = nil, ext: [String: AnyCodable], requirement: String, result: String, verdict: String? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, sampleId: String, parameterCode: String, standardCode: String? = nil, ext: [String: AnyCodable], requirement: String, requirementI18n: [String: String]? = nil, result: String, verdict: String? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.sampleId = sampleId
@@ -44,6 +46,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
         self.standardCode = standardCode
         self.ext = ext
         self.requirement = requirement
+        self.requirementI18n = requirementI18n
         self.result = result
         self.verdict = verdict
         self.createdAt = createdAt
@@ -58,6 +61,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
         case standardCode
         case ext
         case requirement
+        case requirementI18n
         case result
         case verdict
         case createdAt
@@ -75,6 +79,7 @@ public struct TestRecord: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(standardCode, forKey: .standardCode)
         try container.encode(ext, forKey: .ext)
         try container.encode(requirement, forKey: .requirement)
+        try container.encodeIfPresent(requirementI18n, forKey: .requirementI18n)
         try container.encode(result, forKey: .result)
         try container.encodeIfPresent(verdict, forKey: .verdict)
         try container.encode(createdAt, forKey: .createdAt)

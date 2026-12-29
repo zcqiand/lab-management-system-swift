@@ -23,13 +23,16 @@ public struct ObjectParameterLink: Codable, JSONEncodable, Hashable {
     public var sourcePage: Int?
     /** 备注 */
     public var remark: String?
+    /** 备注五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
 
-    public init(inspectionObjectCode: String, inspectionParameterCode: String, qualificationLevel: QualificationLevel, sourcePage: Int? = nil, remark: String? = nil) {
+    public init(inspectionObjectCode: String, inspectionParameterCode: String, qualificationLevel: QualificationLevel, sourcePage: Int? = nil, remark: String? = nil, remarkI18n: [String: String]? = nil) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionParameterCode = inspectionParameterCode
         self.qualificationLevel = qualificationLevel
         self.sourcePage = sourcePage
         self.remark = remark
+        self.remarkI18n = remarkI18n
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -38,6 +41,7 @@ public struct ObjectParameterLink: Codable, JSONEncodable, Hashable {
         case qualificationLevel
         case sourcePage
         case remark
+        case remarkI18n
     }
 
     // Encodable protocol methods
@@ -49,6 +53,7 @@ public struct ObjectParameterLink: Codable, JSONEncodable, Hashable {
         try container.encode(qualificationLevel, forKey: .qualificationLevel)
         try container.encodeIfPresent(sourcePage, forKey: .sourcePage)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
     }
 }
 

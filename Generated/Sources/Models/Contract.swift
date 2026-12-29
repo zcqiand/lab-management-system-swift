@@ -21,30 +21,50 @@ public struct Contract: Codable, JSONEncodable, Hashable {
     public var contractCode: String
     /** 委托单位 */
     public var clientUnit: String
+    /** 委托单位五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var clientUnitI18n: [String: String]?
     /** 工程名称 */
     public var projectName: String
+    /** 工程名称五语孪生（refdata-i18n ①） */
+    public var projectNameI18n: [String: String]?
     /** 工程地点 */
     public var projectLocation: String?
+    /** 工程地点五语孪生（refdata-i18n ①） */
+    public var projectLocationI18n: [String: String]?
     /** 施工单位 */
     public var constructionUnit: String
+    /** 施工单位五语孪生（refdata-i18n ①） */
+    public var constructionUnitI18n: [String: String]?
     /** 检测专项 code（逻辑引用 M06 检测专项，不强制） */
     public var inspectionSpecialtyCode: String?
     /** 建设单位 */
     public var buildingUnit: String?
+    /** 建设单位五语孪生（refdata-i18n ①） */
+    public var buildingUnitI18n: [String: String]?
     /** 监理单位 */
     public var supervisorUnit: String?
+    /** 监理单位五语孪生（refdata-i18n ①） */
+    public var supervisorUnitI18n: [String: String]?
     /** 送样人员 */
     public var inspectionPerson: String?
+    /** 送样人员五语孪生（refdata-i18n ①） */
+    public var inspectionPersonI18n: [String: String]?
     /** 送样人员电话 */
     public var inspectionPhone: String?
     /** 见证单位 */
     public var witnessUnit: String
+    /** 见证单位五语孪生（refdata-i18n ①） */
+    public var witnessUnitI18n: [String: String]?
     /** 见证人 */
     public var witness: String
+    /** 见证人五语孪生（refdata-i18n ①） */
+    public var witnessI18n: [String: String]?
     /** 见证人电话 */
     public var witnessPhone: String?
     /** 联系人 */
     public var contactPerson: String?
+    /** 联系人五语孪生（refdata-i18n ①） */
+    public var contactPersonI18n: [String: String]?
     /** 联系电话 */
     public var contactPhone: String?
     /** 签订日期 */
@@ -56,23 +76,33 @@ public struct Contract: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, contractCode: String, clientUnit: String, projectName: String, projectLocation: String? = nil, constructionUnit: String, inspectionSpecialtyCode: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, inspectionPerson: String? = nil, inspectionPhone: String? = nil, witnessUnit: String, witness: String, witnessPhone: String? = nil, contactPerson: String? = nil, contactPhone: String? = nil, entrustedDate: String? = nil, status: ContractStatus, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, contractCode: String, clientUnit: String, clientUnitI18n: [String: String]? = nil, projectName: String, projectNameI18n: [String: String]? = nil, projectLocation: String? = nil, projectLocationI18n: [String: String]? = nil, constructionUnit: String, constructionUnitI18n: [String: String]? = nil, inspectionSpecialtyCode: String? = nil, buildingUnit: String? = nil, buildingUnitI18n: [String: String]? = nil, supervisorUnit: String? = nil, supervisorUnitI18n: [String: String]? = nil, inspectionPerson: String? = nil, inspectionPersonI18n: [String: String]? = nil, inspectionPhone: String? = nil, witnessUnit: String, witnessUnitI18n: [String: String]? = nil, witness: String, witnessI18n: [String: String]? = nil, witnessPhone: String? = nil, contactPerson: String? = nil, contactPersonI18n: [String: String]? = nil, contactPhone: String? = nil, entrustedDate: String? = nil, status: ContractStatus, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.contractCode = contractCode
         self.clientUnit = clientUnit
+        self.clientUnitI18n = clientUnitI18n
         self.projectName = projectName
+        self.projectNameI18n = projectNameI18n
         self.projectLocation = projectLocation
+        self.projectLocationI18n = projectLocationI18n
         self.constructionUnit = constructionUnit
+        self.constructionUnitI18n = constructionUnitI18n
         self.inspectionSpecialtyCode = inspectionSpecialtyCode
         self.buildingUnit = buildingUnit
+        self.buildingUnitI18n = buildingUnitI18n
         self.supervisorUnit = supervisorUnit
+        self.supervisorUnitI18n = supervisorUnitI18n
         self.inspectionPerson = inspectionPerson
+        self.inspectionPersonI18n = inspectionPersonI18n
         self.inspectionPhone = inspectionPhone
         self.witnessUnit = witnessUnit
+        self.witnessUnitI18n = witnessUnitI18n
         self.witness = witness
+        self.witnessI18n = witnessI18n
         self.witnessPhone = witnessPhone
         self.contactPerson = contactPerson
+        self.contactPersonI18n = contactPersonI18n
         self.contactPhone = contactPhone
         self.entrustedDate = entrustedDate
         self.status = status
@@ -85,18 +115,28 @@ public struct Contract: Codable, JSONEncodable, Hashable {
         case tenantId
         case contractCode
         case clientUnit
+        case clientUnitI18n
         case projectName
+        case projectNameI18n
         case projectLocation
+        case projectLocationI18n
         case constructionUnit
+        case constructionUnitI18n
         case inspectionSpecialtyCode
         case buildingUnit
+        case buildingUnitI18n
         case supervisorUnit
+        case supervisorUnitI18n
         case inspectionPerson
+        case inspectionPersonI18n
         case inspectionPhone
         case witnessUnit
+        case witnessUnitI18n
         case witness
+        case witnessI18n
         case witnessPhone
         case contactPerson
+        case contactPersonI18n
         case contactPhone
         case entrustedDate
         case status
@@ -112,18 +152,28 @@ public struct Contract: Codable, JSONEncodable, Hashable {
         try container.encode(tenantId, forKey: .tenantId)
         try container.encode(contractCode, forKey: .contractCode)
         try container.encode(clientUnit, forKey: .clientUnit)
+        try container.encodeIfPresent(clientUnitI18n, forKey: .clientUnitI18n)
         try container.encode(projectName, forKey: .projectName)
+        try container.encodeIfPresent(projectNameI18n, forKey: .projectNameI18n)
         try container.encodeIfPresent(projectLocation, forKey: .projectLocation)
+        try container.encodeIfPresent(projectLocationI18n, forKey: .projectLocationI18n)
         try container.encode(constructionUnit, forKey: .constructionUnit)
+        try container.encodeIfPresent(constructionUnitI18n, forKey: .constructionUnitI18n)
         try container.encodeIfPresent(inspectionSpecialtyCode, forKey: .inspectionSpecialtyCode)
         try container.encodeIfPresent(buildingUnit, forKey: .buildingUnit)
+        try container.encodeIfPresent(buildingUnitI18n, forKey: .buildingUnitI18n)
         try container.encodeIfPresent(supervisorUnit, forKey: .supervisorUnit)
+        try container.encodeIfPresent(supervisorUnitI18n, forKey: .supervisorUnitI18n)
         try container.encodeIfPresent(inspectionPerson, forKey: .inspectionPerson)
+        try container.encodeIfPresent(inspectionPersonI18n, forKey: .inspectionPersonI18n)
         try container.encodeIfPresent(inspectionPhone, forKey: .inspectionPhone)
         try container.encode(witnessUnit, forKey: .witnessUnit)
+        try container.encodeIfPresent(witnessUnitI18n, forKey: .witnessUnitI18n)
         try container.encode(witness, forKey: .witness)
+        try container.encodeIfPresent(witnessI18n, forKey: .witnessI18n)
         try container.encodeIfPresent(witnessPhone, forKey: .witnessPhone)
         try container.encodeIfPresent(contactPerson, forKey: .contactPerson)
+        try container.encodeIfPresent(contactPersonI18n, forKey: .contactPersonI18n)
         try container.encodeIfPresent(contactPhone, forKey: .contactPhone)
         try container.encodeIfPresent(entrustedDate, forKey: .entrustedDate)
         try container.encode(status, forKey: .status)

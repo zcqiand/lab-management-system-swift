@@ -19,8 +19,12 @@ public struct InspectionBrand: Codable, JSONEncodable, Hashable {
     public var inspectionObjectCode: String?
     /** 品牌名称 */
     public var name: String
+    /** 名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var nameI18n: [String: String]?
     /** 备注 */
     public var remark: String?
+    /** 备注五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
     /** 排序号 */
     public var sortOrder: Int
     /** 创建时间 */
@@ -28,11 +32,13 @@ public struct InspectionBrand: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, inspectionObjectCode: String? = nil, name: String, remark: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, inspectionObjectCode: String? = nil, name: String, nameI18n: [String: String]? = nil, remark: String? = nil, remarkI18n: [String: String]? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.inspectionObjectCode = inspectionObjectCode
         self.name = name
+        self.nameI18n = nameI18n
         self.remark = remark
+        self.remarkI18n = remarkI18n
         self.sortOrder = sortOrder
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -42,7 +48,9 @@ public struct InspectionBrand: Codable, JSONEncodable, Hashable {
         case code
         case inspectionObjectCode
         case name
+        case nameI18n
         case remark
+        case remarkI18n
         case sortOrder
         case createdAt
         case updatedAt
@@ -55,7 +63,9 @@ public struct InspectionBrand: Codable, JSONEncodable, Hashable {
         try container.encode(code, forKey: .code)
         try container.encodeIfPresent(inspectionObjectCode, forKey: .inspectionObjectCode)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)

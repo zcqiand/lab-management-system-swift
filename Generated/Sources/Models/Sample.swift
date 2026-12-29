@@ -23,26 +23,40 @@ public struct Sample: Codable, JSONEncodable, Hashable {
     public var sampleCode: String
     /** 样品名称 */
     public var sampleName: String?
+    /** 样品名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var sampleNameI18n: [String: String]?
     /** 型号（逻辑引用 M04 检测字典型号码表，不强制） */
     public var model: String?
     /** 规格（逻辑引用 M04 规格码表） */
     public var specification: String?
+    /** 规格五语孪生（refdata-i18n ①） */
+    public var specificationI18n: [String: String]?
     /** 等级（逻辑引用 M04 等级码表） */
     public var grade: String?
     /** 品牌（逻辑引用 M04 品牌码表） */
     public var brand: String?
     /** 生产单位 */
     public var manufacturer: String?
+    /** 生产单位五语孪生（refdata-i18n ①） */
+    public var manufacturerI18n: [String: String]?
     /** 结构部位 */
     public var structuralPart: String?
+    /** 结构部位五语孪生（refdata-i18n ①） */
+    public var structuralPartI18n: [String: String]?
     /** 代表数量（该样品代表的工程量，如 250 m³） */
     public var representQuantity: String?
+    /** 代表数量五语孪生（refdata-i18n ①） */
+    public var representQuantityI18n: [String: String]?
     /** 样品数量 */
     public var sampleQuantity: String?
+    /** 样品数量五语孪生（refdata-i18n ①） */
+    public var sampleQuantityI18n: [String: String]?
     /** 批号 */
     public var batchNumber: String?
     /** 供应单位 */
     public var supplyUnit: String?
+    /** 供应单位五语孪生（refdata-i18n ①） */
+    public var supplyUnitI18n: [String: String]?
     /** 进场日期 */
     public var arrivalDate: String?
     /** 取样日期 */
@@ -56,22 +70,29 @@ public struct Sample: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, receiptId: String, sampleCode: String, sampleName: String? = nil, model: String? = nil, specification: String? = nil, grade: String? = nil, brand: String? = nil, manufacturer: String? = nil, structuralPart: String? = nil, representQuantity: String? = nil, sampleQuantity: String? = nil, batchNumber: String? = nil, supplyUnit: String? = nil, arrivalDate: String? = nil, samplingDate: String? = nil, ext: [String: String], remark: String? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, receiptId: String, sampleCode: String, sampleName: String? = nil, sampleNameI18n: [String: String]? = nil, model: String? = nil, specification: String? = nil, specificationI18n: [String: String]? = nil, grade: String? = nil, brand: String? = nil, manufacturer: String? = nil, manufacturerI18n: [String: String]? = nil, structuralPart: String? = nil, structuralPartI18n: [String: String]? = nil, representQuantity: String? = nil, representQuantityI18n: [String: String]? = nil, sampleQuantity: String? = nil, sampleQuantityI18n: [String: String]? = nil, batchNumber: String? = nil, supplyUnit: String? = nil, supplyUnitI18n: [String: String]? = nil, arrivalDate: String? = nil, samplingDate: String? = nil, ext: [String: String], remark: String? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.receiptId = receiptId
         self.sampleCode = sampleCode
         self.sampleName = sampleName
+        self.sampleNameI18n = sampleNameI18n
         self.model = model
         self.specification = specification
+        self.specificationI18n = specificationI18n
         self.grade = grade
         self.brand = brand
         self.manufacturer = manufacturer
+        self.manufacturerI18n = manufacturerI18n
         self.structuralPart = structuralPart
+        self.structuralPartI18n = structuralPartI18n
         self.representQuantity = representQuantity
+        self.representQuantityI18n = representQuantityI18n
         self.sampleQuantity = sampleQuantity
+        self.sampleQuantityI18n = sampleQuantityI18n
         self.batchNumber = batchNumber
         self.supplyUnit = supplyUnit
+        self.supplyUnitI18n = supplyUnitI18n
         self.arrivalDate = arrivalDate
         self.samplingDate = samplingDate
         self.ext = ext
@@ -86,16 +107,23 @@ public struct Sample: Codable, JSONEncodable, Hashable {
         case receiptId
         case sampleCode
         case sampleName
+        case sampleNameI18n
         case model
         case specification
+        case specificationI18n
         case grade
         case brand
         case manufacturer
+        case manufacturerI18n
         case structuralPart
+        case structuralPartI18n
         case representQuantity
+        case representQuantityI18n
         case sampleQuantity
+        case sampleQuantityI18n
         case batchNumber
         case supplyUnit
+        case supplyUnitI18n
         case arrivalDate
         case samplingDate
         case ext
@@ -113,16 +141,23 @@ public struct Sample: Codable, JSONEncodable, Hashable {
         try container.encode(receiptId, forKey: .receiptId)
         try container.encode(sampleCode, forKey: .sampleCode)
         try container.encodeIfPresent(sampleName, forKey: .sampleName)
+        try container.encodeIfPresent(sampleNameI18n, forKey: .sampleNameI18n)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(specification, forKey: .specification)
+        try container.encodeIfPresent(specificationI18n, forKey: .specificationI18n)
         try container.encodeIfPresent(grade, forKey: .grade)
         try container.encodeIfPresent(brand, forKey: .brand)
         try container.encodeIfPresent(manufacturer, forKey: .manufacturer)
+        try container.encodeIfPresent(manufacturerI18n, forKey: .manufacturerI18n)
         try container.encodeIfPresent(structuralPart, forKey: .structuralPart)
+        try container.encodeIfPresent(structuralPartI18n, forKey: .structuralPartI18n)
         try container.encodeIfPresent(representQuantity, forKey: .representQuantity)
+        try container.encodeIfPresent(representQuantityI18n, forKey: .representQuantityI18n)
         try container.encodeIfPresent(sampleQuantity, forKey: .sampleQuantity)
+        try container.encodeIfPresent(sampleQuantityI18n, forKey: .sampleQuantityI18n)
         try container.encodeIfPresent(batchNumber, forKey: .batchNumber)
         try container.encodeIfPresent(supplyUnit, forKey: .supplyUnit)
+        try container.encodeIfPresent(supplyUnitI18n, forKey: .supplyUnitI18n)
         try container.encodeIfPresent(arrivalDate, forKey: .arrivalDate)
         try container.encodeIfPresent(samplingDate, forKey: .samplingDate)
         try container.encode(ext, forKey: .ext)

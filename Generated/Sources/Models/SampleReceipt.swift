@@ -31,38 +31,68 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var categoryCode: String
     /** 工程名称 */
     public var projectName: String?
+    /** 五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var projectNameI18n: [String: String]?
     /** 委托单位 */
     public var clientUnit: String?
+    /** clientUnit五语孪生（refdata-i18n ①） */
+    public var clientUnitI18n: [String: String]?
     /** 建设单位 */
     public var buildingUnit: String?
+    /** buildingUnit五语孪生（refdata-i18n ①） */
+    public var buildingUnitI18n: [String: String]?
     /** 监理单位 */
     public var supervisorUnit: String?
+    /** supervisorUnit五语孪生（refdata-i18n ①） */
+    public var supervisorUnitI18n: [String: String]?
     /** 施工单位 */
     public var constructionUnit: String?
+    /** constructionUnit五语孪生（refdata-i18n ①） */
+    public var constructionUnitI18n: [String: String]?
     /** 见证单位 */
     public var witnessUnit: String?
+    /** witnessUnit五语孪生（refdata-i18n ①） */
+    public var witnessUnitI18n: [String: String]?
     /** 取样地点 */
     public var samplingLocation: String?
+    /** samplingLocation五语孪生（refdata-i18n ①） */
+    public var samplingLocationI18n: [String: String]?
     /** 见证人 */
     public var witness: String?
+    /** witness五语孪生（refdata-i18n ①） */
+    public var witnessI18n: [String: String]?
     /** 见证人电话 */
     public var witnessPhone: String?
     /** 取样人 */
     public var inspector: String?
+    /** inspector五语孪生（refdata-i18n ①） */
+    public var inspectorI18n: [String: String]?
     /** 取样人电话 */
     public var inspectorPhone: String?
     /** 接样人 */
     public var receivedBy: String
+    /** receivedBy五语孪生（refdata-i18n ①） */
+    public var receivedByI18n: [String: String]?
     /** 样品来源 */
     public var sampleSource: String
+    /** sampleSource五语孪生（refdata-i18n ①） */
+    public var sampleSourceI18n: [String: String]?
     /** 检测类别（业务分类文案） */
     public var testCategory: String
+    /** testCategory五语孪生（refdata-i18n ①） */
+    public var testCategoryI18n: [String: String]?
     /** 检测环境 */
     public var testEnvironment: String?
+    /** testEnvironment五语孪生（refdata-i18n ①） */
+    public var testEnvironmentI18n: [String: String]?
     /** 主要设备 */
     public var mainEquipment: String?
+    /** mainEquipment五语孪生（refdata-i18n ①） */
+    public var mainEquipmentI18n: [String: String]?
     /** 检测人员 */
     public var testOperator: String?
+    /** testOperator五语孪生（refdata-i18n ①） */
+    public var testOperatorI18n: [String: String]?
     /** 检测开始日期 */
     public var testStartDate: String?
     /** 检测结束日期 */
@@ -73,6 +103,8 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var retestMode: RetestMode?
     /** 备注 */
     public var remark: String?
+    /** remark五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
     /** 判定依据标准 code 数组 */
     public var judgmentBasis: [String]?
     /** 检测依据标准 code 数组 */
@@ -85,10 +117,14 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var flowHistory: [FlowHistoryEntry]
     /** 最近一次提交人 */
     public var lastSubmittedBy: String?
+    /** lastSubmittedBy五语孪生（refdata-i18n ①） */
+    public var lastSubmittedByI18n: [String: String]?
     /** 检测任务负责人 ID */
     public var assigneeId: String?
     /** 检测任务负责人姓名 */
     public var assigneeName: String?
+    /** assigneeName五语孪生（refdata-i18n ①） */
+    public var assigneeNameI18n: [String: String]?
     /** 计划检测日期 */
     public var plannedTestDate: String?
     /** 报告编号 */
@@ -97,6 +133,8 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     public var reportDate: String?
     /** 报告结论 */
     public var conclusion: String?
+    /** conclusion五语孪生（refdata-i18n ①） */
+    public var conclusionI18n: [String: String]?
     /** 检测结果（通过/不通过/未评定） */
     public var result: ReceiptResult?
     /** 报告签发时间 */
@@ -106,7 +144,7 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(id: String, tenantId: String, contractId: String, commissionCode: String, commissionDate: String, commissionRegisterCode: String? = nil, commissionRegisterDate: String? = nil, categoryCode: String, projectName: String? = nil, clientUnit: String? = nil, buildingUnit: String? = nil, supervisorUnit: String? = nil, constructionUnit: String? = nil, witnessUnit: String? = nil, samplingLocation: String? = nil, witness: String? = nil, witnessPhone: String? = nil, inspector: String? = nil, inspectorPhone: String? = nil, receivedBy: String, sampleSource: String, testCategory: String, testEnvironment: String? = nil, mainEquipment: String? = nil, testOperator: String? = nil, testStartDate: String? = nil, testEndDate: String? = nil, originalRecordNo: String? = nil, retestMode: RetestMode? = nil, remark: String? = nil, judgmentBasis: [String]? = nil, testingBasis: [String]? = nil, testParameters: [String]? = nil, flowStatus: FlowStatus, flowHistory: [FlowHistoryEntry], lastSubmittedBy: String? = nil, assigneeId: String? = nil, assigneeName: String? = nil, plannedTestDate: String? = nil, reportCode: String? = nil, reportDate: String? = nil, conclusion: String? = nil, result: ReceiptResult? = nil, issuedAt: String? = nil, createdAt: String, updatedAt: String) {
+    public init(id: String, tenantId: String, contractId: String, commissionCode: String, commissionDate: String, commissionRegisterCode: String? = nil, commissionRegisterDate: String? = nil, categoryCode: String, projectName: String? = nil, projectNameI18n: [String: String]? = nil, clientUnit: String? = nil, clientUnitI18n: [String: String]? = nil, buildingUnit: String? = nil, buildingUnitI18n: [String: String]? = nil, supervisorUnit: String? = nil, supervisorUnitI18n: [String: String]? = nil, constructionUnit: String? = nil, constructionUnitI18n: [String: String]? = nil, witnessUnit: String? = nil, witnessUnitI18n: [String: String]? = nil, samplingLocation: String? = nil, samplingLocationI18n: [String: String]? = nil, witness: String? = nil, witnessI18n: [String: String]? = nil, witnessPhone: String? = nil, inspector: String? = nil, inspectorI18n: [String: String]? = nil, inspectorPhone: String? = nil, receivedBy: String, receivedByI18n: [String: String]? = nil, sampleSource: String, sampleSourceI18n: [String: String]? = nil, testCategory: String, testCategoryI18n: [String: String]? = nil, testEnvironment: String? = nil, testEnvironmentI18n: [String: String]? = nil, mainEquipment: String? = nil, mainEquipmentI18n: [String: String]? = nil, testOperator: String? = nil, testOperatorI18n: [String: String]? = nil, testStartDate: String? = nil, testEndDate: String? = nil, originalRecordNo: String? = nil, retestMode: RetestMode? = nil, remark: String? = nil, remarkI18n: [String: String]? = nil, judgmentBasis: [String]? = nil, testingBasis: [String]? = nil, testParameters: [String]? = nil, flowStatus: FlowStatus, flowHistory: [FlowHistoryEntry], lastSubmittedBy: String? = nil, lastSubmittedByI18n: [String: String]? = nil, assigneeId: String? = nil, assigneeName: String? = nil, assigneeNameI18n: [String: String]? = nil, plannedTestDate: String? = nil, reportCode: String? = nil, reportDate: String? = nil, conclusion: String? = nil, conclusionI18n: [String: String]? = nil, result: ReceiptResult? = nil, issuedAt: String? = nil, createdAt: String, updatedAt: String) {
         self.id = id
         self.tenantId = tenantId
         self.contractId = contractId
@@ -116,39 +154,58 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         self.commissionRegisterDate = commissionRegisterDate
         self.categoryCode = categoryCode
         self.projectName = projectName
+        self.projectNameI18n = projectNameI18n
         self.clientUnit = clientUnit
+        self.clientUnitI18n = clientUnitI18n
         self.buildingUnit = buildingUnit
+        self.buildingUnitI18n = buildingUnitI18n
         self.supervisorUnit = supervisorUnit
+        self.supervisorUnitI18n = supervisorUnitI18n
         self.constructionUnit = constructionUnit
+        self.constructionUnitI18n = constructionUnitI18n
         self.witnessUnit = witnessUnit
+        self.witnessUnitI18n = witnessUnitI18n
         self.samplingLocation = samplingLocation
+        self.samplingLocationI18n = samplingLocationI18n
         self.witness = witness
+        self.witnessI18n = witnessI18n
         self.witnessPhone = witnessPhone
         self.inspector = inspector
+        self.inspectorI18n = inspectorI18n
         self.inspectorPhone = inspectorPhone
         self.receivedBy = receivedBy
+        self.receivedByI18n = receivedByI18n
         self.sampleSource = sampleSource
+        self.sampleSourceI18n = sampleSourceI18n
         self.testCategory = testCategory
+        self.testCategoryI18n = testCategoryI18n
         self.testEnvironment = testEnvironment
+        self.testEnvironmentI18n = testEnvironmentI18n
         self.mainEquipment = mainEquipment
+        self.mainEquipmentI18n = mainEquipmentI18n
         self.testOperator = testOperator
+        self.testOperatorI18n = testOperatorI18n
         self.testStartDate = testStartDate
         self.testEndDate = testEndDate
         self.originalRecordNo = originalRecordNo
         self.retestMode = retestMode
         self.remark = remark
+        self.remarkI18n = remarkI18n
         self.judgmentBasis = judgmentBasis
         self.testingBasis = testingBasis
         self.testParameters = testParameters
         self.flowStatus = flowStatus
         self.flowHistory = flowHistory
         self.lastSubmittedBy = lastSubmittedBy
+        self.lastSubmittedByI18n = lastSubmittedByI18n
         self.assigneeId = assigneeId
         self.assigneeName = assigneeName
+        self.assigneeNameI18n = assigneeNameI18n
         self.plannedTestDate = plannedTestDate
         self.reportCode = reportCode
         self.reportDate = reportDate
         self.conclusion = conclusion
+        self.conclusionI18n = conclusionI18n
         self.result = result
         self.issuedAt = issuedAt
         self.createdAt = createdAt
@@ -165,39 +222,58 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         case commissionRegisterDate
         case categoryCode
         case projectName
+        case projectNameI18n
         case clientUnit
+        case clientUnitI18n
         case buildingUnit
+        case buildingUnitI18n
         case supervisorUnit
+        case supervisorUnitI18n
         case constructionUnit
+        case constructionUnitI18n
         case witnessUnit
+        case witnessUnitI18n
         case samplingLocation
+        case samplingLocationI18n
         case witness
+        case witnessI18n
         case witnessPhone
         case inspector
+        case inspectorI18n
         case inspectorPhone
         case receivedBy
+        case receivedByI18n
         case sampleSource
+        case sampleSourceI18n
         case testCategory
+        case testCategoryI18n
         case testEnvironment
+        case testEnvironmentI18n
         case mainEquipment
+        case mainEquipmentI18n
         case testOperator
+        case testOperatorI18n
         case testStartDate
         case testEndDate
         case originalRecordNo
         case retestMode
         case remark
+        case remarkI18n
         case judgmentBasis
         case testingBasis
         case testParameters
         case flowStatus
         case flowHistory
         case lastSubmittedBy
+        case lastSubmittedByI18n
         case assigneeId
         case assigneeName
+        case assigneeNameI18n
         case plannedTestDate
         case reportCode
         case reportDate
         case conclusion
+        case conclusionI18n
         case result
         case issuedAt
         case createdAt
@@ -217,39 +293,58 @@ public struct SampleReceipt: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(commissionRegisterDate, forKey: .commissionRegisterDate)
         try container.encode(categoryCode, forKey: .categoryCode)
         try container.encodeIfPresent(projectName, forKey: .projectName)
+        try container.encodeIfPresent(projectNameI18n, forKey: .projectNameI18n)
         try container.encodeIfPresent(clientUnit, forKey: .clientUnit)
+        try container.encodeIfPresent(clientUnitI18n, forKey: .clientUnitI18n)
         try container.encodeIfPresent(buildingUnit, forKey: .buildingUnit)
+        try container.encodeIfPresent(buildingUnitI18n, forKey: .buildingUnitI18n)
         try container.encodeIfPresent(supervisorUnit, forKey: .supervisorUnit)
+        try container.encodeIfPresent(supervisorUnitI18n, forKey: .supervisorUnitI18n)
         try container.encodeIfPresent(constructionUnit, forKey: .constructionUnit)
+        try container.encodeIfPresent(constructionUnitI18n, forKey: .constructionUnitI18n)
         try container.encodeIfPresent(witnessUnit, forKey: .witnessUnit)
+        try container.encodeIfPresent(witnessUnitI18n, forKey: .witnessUnitI18n)
         try container.encodeIfPresent(samplingLocation, forKey: .samplingLocation)
+        try container.encodeIfPresent(samplingLocationI18n, forKey: .samplingLocationI18n)
         try container.encodeIfPresent(witness, forKey: .witness)
+        try container.encodeIfPresent(witnessI18n, forKey: .witnessI18n)
         try container.encodeIfPresent(witnessPhone, forKey: .witnessPhone)
         try container.encodeIfPresent(inspector, forKey: .inspector)
+        try container.encodeIfPresent(inspectorI18n, forKey: .inspectorI18n)
         try container.encodeIfPresent(inspectorPhone, forKey: .inspectorPhone)
         try container.encode(receivedBy, forKey: .receivedBy)
+        try container.encodeIfPresent(receivedByI18n, forKey: .receivedByI18n)
         try container.encode(sampleSource, forKey: .sampleSource)
+        try container.encodeIfPresent(sampleSourceI18n, forKey: .sampleSourceI18n)
         try container.encode(testCategory, forKey: .testCategory)
+        try container.encodeIfPresent(testCategoryI18n, forKey: .testCategoryI18n)
         try container.encodeIfPresent(testEnvironment, forKey: .testEnvironment)
+        try container.encodeIfPresent(testEnvironmentI18n, forKey: .testEnvironmentI18n)
         try container.encodeIfPresent(mainEquipment, forKey: .mainEquipment)
+        try container.encodeIfPresent(mainEquipmentI18n, forKey: .mainEquipmentI18n)
         try container.encodeIfPresent(testOperator, forKey: .testOperator)
+        try container.encodeIfPresent(testOperatorI18n, forKey: .testOperatorI18n)
         try container.encodeIfPresent(testStartDate, forKey: .testStartDate)
         try container.encodeIfPresent(testEndDate, forKey: .testEndDate)
         try container.encodeIfPresent(originalRecordNo, forKey: .originalRecordNo)
         try container.encodeIfPresent(retestMode, forKey: .retestMode)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
         try container.encodeIfPresent(judgmentBasis, forKey: .judgmentBasis)
         try container.encodeIfPresent(testingBasis, forKey: .testingBasis)
         try container.encodeIfPresent(testParameters, forKey: .testParameters)
         try container.encode(flowStatus, forKey: .flowStatus)
         try container.encode(flowHistory, forKey: .flowHistory)
         try container.encodeIfPresent(lastSubmittedBy, forKey: .lastSubmittedBy)
+        try container.encodeIfPresent(lastSubmittedByI18n, forKey: .lastSubmittedByI18n)
         try container.encodeIfPresent(assigneeId, forKey: .assigneeId)
         try container.encodeIfPresent(assigneeName, forKey: .assigneeName)
+        try container.encodeIfPresent(assigneeNameI18n, forKey: .assigneeNameI18n)
         try container.encodeIfPresent(plannedTestDate, forKey: .plannedTestDate)
         try container.encodeIfPresent(reportCode, forKey: .reportCode)
         try container.encodeIfPresent(reportDate, forKey: .reportDate)
         try container.encodeIfPresent(conclusion, forKey: .conclusion)
+        try container.encodeIfPresent(conclusionI18n, forKey: .conclusionI18n)
         try container.encodeIfPresent(result, forKey: .result)
         try container.encodeIfPresent(issuedAt, forKey: .issuedAt)
         try container.encode(createdAt, forKey: .createdAt)

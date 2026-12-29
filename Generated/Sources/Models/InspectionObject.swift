@@ -21,8 +21,12 @@ public struct InspectionObject: Codable, JSONEncodable, Hashable {
     public var sourceProjectNo: String
     /** 来源项目名称（标准原文条目名） */
     public var sourceProjectName: String
+    /** 来源项目名称五语孪生（refdata-i18n ①数据孪生：键=locale（en/zh-TW/ja/de/es），值=译文；可空=未灌译文回落基列） */
+    public var sourceProjectNameI18n: [String: String]?
     /** 项目名称 */
     public var name: String
+    /** 项目名称五语孪生（refdata-i18n ①） */
+    public var nameI18n: [String: String]?
     /** 是否资质可选项目 */
     public var isOptionalForQualification: Bool
     /** 是否官方项目 */
@@ -36,12 +40,14 @@ public struct InspectionObject: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, inspectionSpecialtyCode: String, sourceProjectNo: String, sourceProjectName: String, name: String, isOptionalForQualification: Bool, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, inspectionSpecialtyCode: String, sourceProjectNo: String, sourceProjectName: String, sourceProjectNameI18n: [String: String]? = nil, name: String, nameI18n: [String: String]? = nil, isOptionalForQualification: Bool, isOfficial: Bool, enabled: Bool, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.inspectionSpecialtyCode = inspectionSpecialtyCode
         self.sourceProjectNo = sourceProjectNo
         self.sourceProjectName = sourceProjectName
+        self.sourceProjectNameI18n = sourceProjectNameI18n
         self.name = name
+        self.nameI18n = nameI18n
         self.isOptionalForQualification = isOptionalForQualification
         self.isOfficial = isOfficial
         self.enabled = enabled
@@ -55,7 +61,9 @@ public struct InspectionObject: Codable, JSONEncodable, Hashable {
         case inspectionSpecialtyCode
         case sourceProjectNo
         case sourceProjectName
+        case sourceProjectNameI18n
         case name
+        case nameI18n
         case isOptionalForQualification
         case isOfficial
         case enabled
@@ -72,7 +80,9 @@ public struct InspectionObject: Codable, JSONEncodable, Hashable {
         try container.encode(inspectionSpecialtyCode, forKey: .inspectionSpecialtyCode)
         try container.encode(sourceProjectNo, forKey: .sourceProjectNo)
         try container.encode(sourceProjectName, forKey: .sourceProjectName)
+        try container.encodeIfPresent(sourceProjectNameI18n, forKey: .sourceProjectNameI18n)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encode(isOptionalForQualification, forKey: .isOptionalForQualification)
         try container.encode(isOfficial, forKey: .isOfficial)
         try container.encode(enabled, forKey: .enabled)

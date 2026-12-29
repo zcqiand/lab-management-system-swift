@@ -17,6 +17,8 @@ public struct InspectionStandard: Codable, JSONEncodable, Hashable {
     public var code: String
     /** 标准名称（含编号，如 GB/T 50081-2019） */
     public var name: String
+    /** 标准名称五语孪生（refdata-i18n ①） */
+    public var nameI18n: [String: String]?
     /** 版本号 */
     public var version: String?
     /** 标准状态 */
@@ -32,9 +34,10 @@ public struct InspectionStandard: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, name: String, version: String? = nil, status: InspectionStandardStatus, sourceDocumentId: String? = nil, sourceHash: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String, nameI18n: [String: String]? = nil, version: String? = nil, status: InspectionStandardStatus, sourceDocumentId: String? = nil, sourceHash: String? = nil, sortOrder: Int, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
+        self.nameI18n = nameI18n
         self.version = version
         self.status = status
         self.sourceDocumentId = sourceDocumentId
@@ -47,6 +50,7 @@ public struct InspectionStandard: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
+        case nameI18n
         case version
         case status
         case sourceDocumentId
@@ -62,6 +66,7 @@ public struct InspectionStandard: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encodeIfPresent(version, forKey: .version)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(sourceDocumentId, forKey: .sourceDocumentId)

@@ -21,12 +21,15 @@ public struct ObjectStandardLink: Codable, JSONEncodable, Hashable {
     public var role: InspectionStandardRole
     /** 备注 */
     public var remark: String?
+    /** 备注五语孪生（refdata-i18n ①） */
+    public var remarkI18n: [String: String]?
 
-    public init(inspectionObjectCode: String, inspectionStandardCode: String, role: InspectionStandardRole, remark: String? = nil) {
+    public init(inspectionObjectCode: String, inspectionStandardCode: String, role: InspectionStandardRole, remark: String? = nil, remarkI18n: [String: String]? = nil) {
         self.inspectionObjectCode = inspectionObjectCode
         self.inspectionStandardCode = inspectionStandardCode
         self.role = role
         self.remark = remark
+        self.remarkI18n = remarkI18n
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -34,6 +37,7 @@ public struct ObjectStandardLink: Codable, JSONEncodable, Hashable {
         case inspectionStandardCode
         case role
         case remark
+        case remarkI18n
     }
 
     // Encodable protocol methods
@@ -44,6 +48,7 @@ public struct ObjectStandardLink: Codable, JSONEncodable, Hashable {
         try container.encode(inspectionStandardCode, forKey: .inspectionStandardCode)
         try container.encode(role, forKey: .role)
         try container.encodeIfPresent(remark, forKey: .remark)
+        try container.encodeIfPresent(remarkI18n, forKey: .remarkI18n)
     }
 }
 

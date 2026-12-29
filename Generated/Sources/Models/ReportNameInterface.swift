@@ -17,8 +17,12 @@ public struct ReportNameInterface: Codable, JSONEncodable, Hashable {
     public var code: String
     /** 界面名称 */
     public var name: String?
+    /** 界面名称五语孪生（refdata-i18n ①） */
+    public var nameI18n: [String: String]?
     /** 描述 */
     public var description: String?
+    /** 描述五语孪生（refdata-i18n ①） */
+    public var descriptionI18n: [String: String]?
     /** 表单结构版本，结构迭代升级用，服务端管理，缺省 1。 */
     public var version: Int
     /** 表单结构定义（Schema）：{ title?, fields[], computed?, params? }。 */
@@ -28,10 +32,12 @@ public struct ReportNameInterface: Codable, JSONEncodable, Hashable {
     /** 更新时间 */
     public var updatedAt: String
 
-    public init(code: String, name: String? = nil, description: String? = nil, version: Int, config: [String: AnyCodable]? = nil, createdAt: String, updatedAt: String) {
+    public init(code: String, name: String? = nil, nameI18n: [String: String]? = nil, description: String? = nil, descriptionI18n: [String: String]? = nil, version: Int, config: [String: AnyCodable]? = nil, createdAt: String, updatedAt: String) {
         self.code = code
         self.name = name
+        self.nameI18n = nameI18n
         self.description = description
+        self.descriptionI18n = descriptionI18n
         self.version = version
         self.config = config
         self.createdAt = createdAt
@@ -41,7 +47,9 @@ public struct ReportNameInterface: Codable, JSONEncodable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case code
         case name
+        case nameI18n
         case description
+        case descriptionI18n
         case version
         case config
         case createdAt
@@ -54,7 +62,9 @@ public struct ReportNameInterface: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encodeIfPresent(name, forKey: .name)
+        try container.encodeIfPresent(nameI18n, forKey: .nameI18n)
         try container.encodeIfPresent(description, forKey: .description)
+        try container.encodeIfPresent(descriptionI18n, forKey: .descriptionI18n)
         try container.encode(version, forKey: .version)
         try container.encodeIfPresent(config, forKey: .config)
         try container.encode(createdAt, forKey: .createdAt)
