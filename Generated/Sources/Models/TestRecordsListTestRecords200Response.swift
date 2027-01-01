@@ -13,9 +13,9 @@ import AnyCodable
 public struct TestRecordsListTestRecords200Response: Codable, JSONEncodable, Hashable {
 
     public var items: [TestRecord]
-    /** 当前实现仅回显，不切片：参照实现返回全量，无分页语义。 */
+    /** 通用分页参数；具体语义以各 op 级 @doc 为准。 */
     public var page: Int
-    /** 当前实现仅回显，不切片。 */
+    /** 通用分页参数；具体语义以各 op 级 @doc 为准。 */
     public var pageSize: Int
     public var total: Int64
 

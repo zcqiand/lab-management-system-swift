@@ -1,7 +1,7 @@
 {
-  "api_synced_sha": "6b5b6a45406e0a691ca0e18bed24a57302ace2bd",
-  "api_synced_at": "2026-12-14T10:53:56.914994+00:00",
+  "api_synced_sha": "08886498f2c9932da275e0fefdadaaf028a2f434",
+  "api_synced_at": "2027-01-01T11:42:14.965511+00:00",
   "api_synced_cmd": "gen-shared.sh",
-  "shared_sha": "6b5b6a45406e0a691ca0e18bed24a57302ace2bd",
+  "shared_sha": "08886498f2c9932da275e0fefdadaaf028a2f434",
   "consumer_repo": "lab-management-system-swift"
 }
