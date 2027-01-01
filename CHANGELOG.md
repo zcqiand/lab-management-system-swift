@@ -11,6 +11,17 @@
 
 ## [Unreleased]
 
+- **shared 5.147 分页 @doc 校准镜像（2027-01-01，shared 0888649）**：gen-shared regen
+  生成物（op/model 描述注释面漂移，纯描述零线格式）；shared 侧通用 `Page<T>` 中性化 +
+  切片域 8 op 语义落定见 shared CHANGELOG 正典条。
+
+
+- **登录页语言切换 Picker 移到登录按钮下方（2026-12-27 用户令「切换语言要放到登录按钮下面」）**：`Sources/App/LoginView.swift` 把语言 `Section{Picker}` 从 Form 顶部移到登录 `Button` Section 之后（SSO Section 之前）；仅调整 Section 顺序，控件与样式不变。兄弟仓同步清单：saas-nextjs/react/vue/angular/flutter/swift 同批回放。
+- **六语 UI 界面语言（2026-12-27 多语言镜像波）**：CoreKit 零依赖 `AppLocale` + `LocaleStore`
+  （UserDefaults 键 `lab.locale`，非法存量值自愈删除、空值回退默认不写入）+ `I18n` 六语
+  （zh-CN / zh-TW / en / ja / de / es）文案目录与 `{param}` 占位符替换；登录页新增紧凑
+  Picker 语言选择，登录/SSO 与连接配置（含 SSO 配置区）全量翻译，原有布局不改形；
+  新增 `I18nTests` 9 测；无新增依赖，gate L0-L5 全绿（L2/L4 home-mac 远程）。
 - **码表批② tenantId 摘键 regen 波（2026-12-13，shared 4d42191）**：gen-shared regen
   生成区增量仅一件——四码表 `InspectionBrand`/`InspectionModel`/`InspectionSpec`/
   `InspectionGrade` 生成模型摘 `tenantId`（平台级全局共享，DB 无 tenant_id 列）；
