@@ -27,10 +27,18 @@ struct LabManagementApp: App {
 /// SessionStore 的 SwiftUI 壳：state 变化驱动根视图切换。
 final class AppSession: ObservableObject {
     let store: SessionStore
+    private let localeStore: LocaleStore
     @Published private(set) var state: SessionStore.SessionState
+    @Published private(set) var locale: AppLocale
 
-    init(store: SessionStore = SessionStore(defaults: .standard, secrets: KeychainTokenStore())) {
+    init(
+        store: SessionStore = SessionStore(defaults: .standard, secrets: KeychainTokenStore()),
+        localeDefaults: UserDefaults = .standard
+    ) {
         self.store = store
+        let localeStore = LocaleStore(defaults: localeDefaults)
+        self.localeStore = localeStore
+        locale = localeStore.hydrate()
         state = store.state
         // 401 拦截缝（I02）：与登出同语义——清会话留 baseURL 回登录页。
         APIGlue.onUnauthorized = { [weak self] in self?.expire() }
@@ -51,5 +59,11 @@ final class AppSession: ObservableObject {
     func expire() {
         store.logout()
         state = store.state
+    }
+
+    /// 界面语言切换：持久化并刷新 @Published 驱动视图重渲染。
+    func selectLocale(_ next: AppLocale) {
+        localeStore.select(next)
+        locale = next
     }
 }

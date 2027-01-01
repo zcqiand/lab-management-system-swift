@@ -7,7 +7,7 @@ import SwiftUI
 
 // @entry M01.F05.I06 — 原生登录页（非浏览器表单本体）
 struct LoginView: View {
-    let session: AppSession
+    @ObservedObject var session: AppSession
 
     @StateObject private var vm: AuthViewModel
     @StateObject private var ssoVM: SsoViewModel
@@ -42,17 +42,24 @@ struct LoginView: View {
         ))
     }
 
+    private var localeBinding: Binding<AppLocale> {
+        Binding(
+            get: { session.locale },
+            set: { session.selectLocale($0) }
+        )
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("登录") {
-                    TextField("用户名", text: $username)
+                Section(I18n.translate(session.locale, "login.title")) {
+                    TextField(I18n.translate(session.locale, "login.username"), text: $username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    SecureField("密码", text: $password)
+                    SecureField(I18n.translate(session.locale, "login.password"), text: $password)
                 }
                 Section {
-                    Button("登录") {
+                    Button(I18n.translate(session.locale, "login.submit")) {
                         Task {
                             if await vm.login(
                                 username: username.trimmingCharacters(in: .whitespaces),
@@ -68,6 +75,16 @@ struct LoginView: View {
                             || vm.phase == .busy
                     )
                 }
+                // 2026-12-27 人裁：语言切换（六语，默认 zh-CN）移到登录按钮下方
+                Section {
+                    Picker(selection: localeBinding) {
+                        ForEach(AppLocale.allCases) { candidate in
+                            Text(candidate.displayName).tag(candidate)
+                        }
+                    } label: {
+                        Text(I18n.translate(session.locale, "language.switch"))
+                    }
+                }
                 if case .failed(let message) = vm.phase {
                     Section {
                         Text(message)
@@ -79,7 +96,7 @@ struct LoginView: View {
                 // 同样 adoptLogin → ready 直进（settle 复用 REQ-2026-009）。
                 // 配置缺失点按后 fail-fast 报引导文案，不兜底。
                 Section {
-                    Button("SSO 登录") {
+                    Button(I18n.translate(session.locale, "login.sso")) {
                         Task {
                             if await ssoVM.login(
                                 clientId: session.store.ssoClientId ?? "",
@@ -98,7 +115,7 @@ struct LoginView: View {
                     }
                 }
             }
-            .navigationTitle("登录")
+            .navigationTitle(I18n.translate(session.locale, "login.title"))
         }
     }
 }

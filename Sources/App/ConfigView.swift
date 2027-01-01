@@ -1,3 +1,4 @@
+import CoreKit
 import SwiftUI
 
 // REQ-2026-003 T-2（配置页瘦身）：只收后端地址——token 改由登录页换发
@@ -5,7 +6,7 @@ import SwiftUI
 // 校验失败原样标错，无任何兜底。
 
 struct ConfigView: View {
-    let session: AppSession
+    @ObservedObject var session: AppSession
 
     @State private var baseURL = ""
     @State private var ssoClientId = ""
@@ -16,14 +17,14 @@ struct ConfigView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("后端地址") {
+                Section(I18n.translate(session.locale, "config.baseUrl")) {
                     TextField("https://…", text: $baseURL)
                         .keyboardType(.URL)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
                 Section {
-                    Button("保存并进入") {
+                    Button(I18n.translate(session.locale, "config.save")) {
                         do {
                             errorMessage = nil
                             try session.saveBaseURL(baseURL)
@@ -38,27 +39,33 @@ struct ConfigView: View {
                 // Info.plist 注册的 CFBundleURLSchemes 一致（系统按它回跳 App），
                 // 且后端 saas oauth_client 白名单须登记同款 redirect_uri（Q2 人裁）。
                 Section {
-                    TextField("SSO client_id（如 lab-management）", text: $ssoClientId)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    TextField("SSO 回调 scheme（如 labman）", text: $ssoCallbackScheme)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    Button("保存 SSO 配置") {
+                    TextField(
+                        I18n.translate(session.locale, "config.ssoClientIdPlaceholder"),
+                        text: $ssoClientId
+                    )
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    TextField(
+                        I18n.translate(session.locale, "config.ssoCallbackSchemePlaceholder"),
+                        text: $ssoCallbackScheme
+                    )
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    Button(I18n.translate(session.locale, "config.saveSso")) {
                         do {
                             ssoMessage = nil
                             try session.store.saveSsoConfig(
                                 clientId: ssoClientId, callbackScheme: ssoCallbackScheme
                             )
-                            ssoMessage = "已保存"
+                            ssoMessage = I18n.translate(session.locale, "config.ssoSaved")
                         } catch {
                             ssoMessage = String(describing: error)
                         }
                     }
                 } header: {
-                    Text("SSO 配置")
+                    Text(I18n.translate(session.locale, "config.sso"))
                 } footer: {
-                    Text("回调 scheme 须与本 App 注册的 URL scheme 一致")
+                    Text(I18n.translate(session.locale, "config.ssoFooter"))
                 }
                 if let ssoMessage {
                     Section {
@@ -74,7 +81,7 @@ struct ConfigView: View {
                     }
                 }
             }
-            .navigationTitle("连接配置")
+            .navigationTitle(I18n.translate(session.locale, "config.title"))
             .onAppear {
                 baseURL = session.store.baseURL ?? ""
                 ssoClientId = session.store.ssoClientId ?? ""
