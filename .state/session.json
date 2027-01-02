@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "project": "lab-management-system-swift",
-  "current_task": "401 语义批 swift 侧（S1+S2）收官完成——35d4d6e(S1 文案 401 分支+S2 isNativeLoginPath 排除)→f9f60d8(修 89d994e regen 既有断裂)→59eb96a(终审修复波: S1 范围收回登录调用点+CHANGELOG 补账)；Mac 复核挂账已清偿（swift test 远程 home-mac 全绿+xcodebuild+模拟器冒烟）；push 等用户点头",
+  "current_task": "2026-12-27 多语言镜像波（六语 UI：zh-CN/zh-TW/en/ja/de/es）：CoreKit AppLocale/LocaleStore/I18n 内核（UserDefaults 键 lab.locale）+ 登录页语言 Picker 与登录/SSO/配置页翻译，gate L0-L5 全绿（home-mac 远程），未 commit/push",
   "done": [
+    "2026-12-27 六语 UI 镜像波：CoreKit 新增 I18n.swift（AppLocale 六语/ LocaleStore lab.locale 自愈/ I18n 文案目录与参数替换）；AppSession 持有 localeStore 并 @Published locale；LoginView/ConfigView 改 @ObservedObject 并翻译登录/SSO/配置面，登录页 Section Picker 选语言；I18nTests 9 测；gate L0-L5 全绿（L2 108.8s / L4 67.8s home-mac 远程）；无新增依赖",
     "S1: message(of:) 401 分支（body message 真值优先+fallback「登录失败，请检查用户名与密码」）；终审发现泄漏 switchTenant → 59eb96a 加 login: Bool=false 上下文参收回，switchTenant 回归「请求失败（HTTP 401）」+断言级真红钉测 testSwitchTenant401KeepsUnfriendlyShape",
     "S2: APIGlue.isNativeLoginPath 纯函数+run 401 拦截排除登录路径（业务 401 回调不丢；urlResponse nil 安全默认仍 fire）",
     "f9f60d8: 修 master HEAD 既有断裂（89d994e regen 契约漏 DataEntry requirementCode 退役+2 fixture），机械零行为变更",
@@ -25,5 +26,5 @@
     "--all 并行轮双 swift 同时 ssh home-mac；Mac 掉线指纹 = remote_gate _sync 的 ssh mkdir exit 255（连 mkdir 都进不去，非编译错）→ 单仓重跑甄别，勿当代码红（2026-10-04 实证：单仓两次全绿后 --all 内 L2 红，ping 100% 丢包）",
     "'bundle' 不是内部或外部命令的 L1 红仓=rails（rubocop），勿误归 nextjs（1004 恢复轮指纹纠偏）；L1 ruff 翻转先 stat mtime + git status 排除文件改动再定性工具漂移（check_align.py 实证：字节未变判定翻转）"
   ],
-  "last_gate_passed_at": "2026-12-12T17:10:00+08:00（L4 远程修复后复跑 GATE_RC=0）"
+  "last_gate_passed_at": "2026-12-27 六语镜像波：gate exit 0（L0-L5 全绿，L2 108.8s / L4 67.8s home-mac 远程）"
 }

@@ -71,17 +71,17 @@
         "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testExpirePathEqualsLogoutSemanticsOnRebirth",
         "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testSaveBaseURLValidatesFailFastThenNeedsLogin",
         "output\\lab-management-system-contract-test\\tests\\auth-read.test.ts:4261 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:8828 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\calculation-methods-write.test.ts:4067 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:9308 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\calculation-methods-write.test.ts:3989 (annot)",
         "output\\lab-management-system-contract-test\\tests\\contracts.test.ts:8707 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\inspection-catalog.test.ts:3708 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\inspection-dictionary.test.ts:3577 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\param-interfaces-write.test.ts:2677 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\report-name-interfaces-write.test.ts:2424 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\report-names-write.test.ts:4586 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\inspection-catalog.test.ts:3413 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\inspection-dictionary.test.ts:5868 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\param-interfaces-write.test.ts:2599 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\report-name-interfaces-write.test.ts:2346 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\report-names-write.test.ts:4508 (annot)",
         "output\\lab-management-system-contract-test\\tests\\sample-receipts-write.test.ts:3538 (annot)",
         "output\\lab-management-system-contract-test\\tests\\samples-write.test.ts:3448 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\technical-requirements-write.test.ts:3831 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\technical-requirements-write.test.ts:3753 (annot)",
         "output\\lab-management-system-contract-test\\tests\\test-records-write.test.ts:4201 (annot)"
       ],
       "entry": []
@@ -128,7 +128,7 @@
       "tests": [
         "Tests/CoreKitTests/AuthViewModelTests.swift::AuthViewModelTests.testLogoutAlwaysClearsLocallyEvenIfServerCallFails",
         "Tests/CoreKitTests/SessionStoreTests.swift::SessionStoreTests.testLogoutClearsSecretsKeepsBaseURLAndSurvivesRebirth",
-        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:1647 (annot)"
+        "output\\lab-management-system-contract-test\\tests\\auth-write.test.ts:2127 (annot)"
       ],
       "entry": []
     },
@@ -173,7 +173,7 @@
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testLoadErrorSurfacesMessageAndResetsLoading",
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testLoadNextPageAppendsAndStopsAtShortPage",
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testLoadResetsToPage1AndReplacesItems",
-        "output\\lab-management-system-contract-test\\tests\\receipts-lastsubmit.test.ts:1037 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\receipts-lastsubmit.test.ts:1092 (annot)",
         "output\\lab-management-system-contract-test\\tests\\sample-receipts.test.ts:5189 (annot)"
       ],
       "entry": []
@@ -255,7 +255,7 @@
         "Tests/CoreKitTests/APIClientTests.swift::APIClientTests.testHistoryFixtureDecodes",
         "Tests/CoreKitTests/ReceiptFormDetailTests.swift::ReceiptFormDetailTests.testDetailLoadErrorSurfacesMessage",
         "Tests/CoreKitTests/ReceiptFormDetailTests.swift::ReceiptFormDetailTests.testDetailLoadFetchesReceiptAndHistory",
-        "output\\lab-management-system-contract-test\\tests\\receipts-act-history.test.ts:1487 (annot)"
+        "output\\lab-management-system-contract-test\\tests\\receipts-act-history.test.ts:1484 (annot)"
       ],
       "entry": []
     },
@@ -304,8 +304,8 @@
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testActFailureResultCarriesMessageNotThrow",
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testActSendsOperatorAndAppliesResultStatus",
         "Tests/CoreKitTests/ReceiptViewModelTests.swift::ReceiptViewModelTests.testActWithEmptySelectionFailsFastWithoutCallingEndpoint",
-        "output\\lab-management-system-contract-test\\tests\\receipts-act-history.test.ts:1501 (annot)",
-        "output\\lab-management-system-contract-test\\tests\\receipts-lastsubmit.test.ts:1023 (annot)"
+        "output\\lab-management-system-contract-test\\tests\\receipts-act-history.test.ts:1498 (annot)",
+        "output\\lab-management-system-contract-test\\tests\\receipts-lastsubmit.test.ts:1078 (annot)"
       ],
       "entry": []
     },
